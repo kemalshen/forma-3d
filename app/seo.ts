@@ -5,7 +5,7 @@ import productSeoData from './data/product-seo.json';
 import {ARTICLES, findArticle} from './articles';
 import {MATERIAL_SLUGS, MATERIAL_FILTER, MATERIAL_FAQ, type MaterialSlug} from './material-pages';
 import {PART_SLUGS, PART_FAQ, PART_FILTER, partSlugOf, type PartSlug} from './part-pages';
-import {DEFAULT_CONTACTS, HOURS, PICKUP_POINTS, phoneDigits, type Contacts} from './contacts';
+import {DEFAULT_CONTACTS, EMAIL, HOURS, LEGAL, PICKUP_POINTS, phoneDigits, type Contacts} from './contacts';
 
 // Public address of the site. Can be overridden with the SITE_URL env var.
 export const SITE_URL = (process.env.SITE_URL || 'https://forma-3d.uz').replace(/\/$/, '');
@@ -643,8 +643,12 @@ export function organizationJsonLd(lang: Lang, page: 'home' | 'contacts', contac
             : 'Филамент Bambu Lab, хотэнды, печатные столы, AMS и запчасти. Оптовые поставки для бизнеса и учебных заведений.',
         }
       : {}),
+    legalName: LEGAL.name[lang],
+    taxID: LEGAL.taxId,
+    email: EMAIL,
+    address: {'@type': 'PostalAddress', streetAddress: LEGAL.address[lang], addressLocality: uz ? 'Toshkent' : 'Ташкент', addressCountry: 'UZ'},
     ...(sameAs.length ? {sameAs} : {}),
-    ...(tel ? {contactPoint: {'@type': 'ContactPoint', telephone: tel, contactType: 'customer service', areaServed: 'UZ'}} : {}),
+    ...(tel ? {contactPoint: {'@type': 'ContactPoint', telephone: tel, email: EMAIL, contactType: 'customer service', areaServed: 'UZ'}} : {}),
     department: PICKUP_POINTS.map((s) => ({'@id': `${SITE_URL}/#store-${s.id}`})),
   };
   const stores = PICKUP_POINTS.map((s) => ({
