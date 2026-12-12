@@ -12,6 +12,20 @@ export const PICKUP_POINTS = [
   {id: 'navoi', city: {ru: 'Навои', uz: 'Navoiy'}, street: {ru: 'ул. Спутник, 3', uz: 'Sputnik ko‘chasi, 3'}},
 ] as const;
 
+// Seller legal details (owner, 2026-12-12). Required on the site for e-commerce in Uzbekistan.
+// Bank details will be added after the account is opened.
+export const EMAIL = 'info@forma-3d.uz';
+
+export const LEGAL = {
+  name: {ru: 'ООО «ADDITECH TRADE»', uz: '«ADDITECH TRADE» MChJ'},
+  taxIdLabel: {ru: 'ИНН', uz: 'STIR'},
+  taxId: '313524320',
+  address: {
+    ru: 'г. Ташкент, Яккасарайский р-н, ул. Бобур, 42В',
+    uz: 'Toshkent sh., Yakkasaroy tumani, Bobur ko‘chasi, 42V',
+  },
+} as const;
+
 export function readContacts(): Contacts {
   const phone = (process.env.CONTACT_PHONE ?? DEFAULT_CONTACTS.phone).trim();
   const telegram = (process.env.CONTACT_TELEGRAM ?? DEFAULT_CONTACTS.telegram)
