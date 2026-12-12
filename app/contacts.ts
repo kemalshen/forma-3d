@@ -8,7 +8,7 @@ export const DEFAULT_CONTACTS: Contacts = {phone: '+998 99 454-19-13', telegram:
 export const HOURS = {ru: 'Ежедневно 09:00–21:00', uz: 'Har kuni 09:00–21:00', opens: '09:00', closes: '21:00'};
 
 export const PICKUP_POINTS = [
-  {id: 'tashkent', city: {ru: 'Ташкент', uz: 'Toshkent'}, street: {ru: 'ул. Бобура, 42', uz: 'Bobur ko‘chasi, 42'}},
+  {id: 'tashkent', city: {ru: 'Ташкент', uz: 'Toshkent'}, street: {ru: 'ул. Бобура, 42В', uz: 'Bobur ko‘chasi, 42V'}},
   {id: 'navoi', city: {ru: 'Навои', uz: 'Navoiy'}, street: {ru: 'ул. Спутник, 3', uz: 'Sputnik ko‘chasi, 3'}},
 ] as const;
 

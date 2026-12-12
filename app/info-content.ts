@@ -15,7 +15,7 @@ export const INFO_FAQ: Record<'contacts' | 'delivery' | 'knowledge', Record<Lang
         ],
         [
           "Можно ли забрать заказ самостоятельно?",
-          "Да, самовывоз бесплатный. Пункты выдачи: Ташкент, ул. Бобура, 42, и Навои, ул. Спутник, 3, ежедневно с 09:00 до 21:00. Заказ можно забрать через час после того, как менеджер его подтвердит. Подробнее о сроках и оплате — на странице «[Доставка и оплата](delivery)». Пункты выдачи — это наш офис, поэтому заказ передаём у входа."
+          "Да, самовывоз бесплатный. Пункты выдачи: Ташкент, ул. Бобура, 42В, и Навои, ул. Спутник, 3, ежедневно с 09:00 до 21:00. Заказ можно забрать через час после того, как менеджер его подтвердит. Подробнее о сроках и оплате — на странице «[Доставка и оплата](delivery)». Пункты выдачи — это наш офис, поэтому заказ передаём у входа."
         ],
         [
           "Можно ли приехать без заказа и посмотреть товар?",
@@ -40,7 +40,7 @@ export const INFO_FAQ: Record<'contacts' | 'delivery' | 'knowledge', Record<Lang
         ],
         [
           "Buyurtmani o‘zim olib ketsam bo‘ladimi?",
-          "Ha, olib ketish bepul. Punktlar: Toshkent, Bobur ko‘chasi, 42 va Navoiy, Sputnik ko‘chasi, 3, har kuni 09:00 dan 21:00 gacha. Menejer buyurtmani tasdiqlaganidan bir soat o‘tib uni olib ketishingiz mumkin. Muddat va to‘lov haqida batafsil — «[Yetkazish va to‘lov](delivery)» sahifasida. Olib ketish punktlari — bizning ofisimiz, shuning uchun buyurtmani kirish oldida topshiramiz."
+          "Ha, olib ketish bepul. Punktlar: Toshkent, Bobur ko‘chasi, 42V va Navoiy, Sputnik ko‘chasi, 3, har kuni 09:00 dan 21:00 gacha. Menejer buyurtmani tasdiqlaganidan bir soat o‘tib uni olib ketishingiz mumkin. Muddat va to‘lov haqida batafsil — «[Yetkazish va to‘lov](delivery)» sahifasida. Olib ketish punktlari — bizning ofisimiz, shuning uchun buyurtmani kirish oldida topshiramiz."
         ],
         [
           "Buyurtmasiz kelib, mahsulotni ko‘rsam bo‘ladimi?",
@@ -208,7 +208,7 @@ export const PARTS_FAQ: Record<Lang, Faq> = {
     items: [
       [
         'Где купить запчасти для Bambu Lab в Ташкенте?',
-        'В Forma 3D: оформите заказ на сайте, позвоните по номеру +998 99 454-19-13 или напишите в Telegram @kemalsen. Курьер привезёт заказ по Ташкенту, при заказе до 14:00 — в тот же день. Можно забрать самовывозом: Ташкент, ул. Бобура, 42, или Навои, ул. Спутник, 3. Условия — на странице «[Доставка и оплата](delivery)».',
+        'В Forma 3D: оформите заказ на сайте, позвоните по номеру +998 99 454-19-13 или напишите в Telegram @kemalsen. Курьер привезёт заказ по Ташкенту, при заказе до 14:00 — в тот же день. Можно забрать самовывозом: Ташкент, ул. Бобура, 42В, или Навои, ул. Спутник, 3. Условия — на странице «[Доставка и оплата](delivery)».',
       ],
       [
         'Как подобрать запчасть под мой принтер?',
@@ -233,7 +233,7 @@ export const PARTS_FAQ: Record<Lang, Faq> = {
     items: [
       [
         'Toshkentda Bambu Lab ehtiyot qismlarini qayerdan sotib olish mumkin?',
-        'Forma 3D’da: saytda buyurtma bering, +998 99 454-19-13 raqamiga qo‘ng‘iroq qiling yoki Telegram @kemalsen’ga yozing. Kuryer buyurtmani Toshkent bo‘ylab yetkazadi, 14:00 gacha berilgan buyurtma — shu kuni. Olib ketish ham mumkin: Toshkent, Bobur ko‘chasi, 42 yoki Navoiy, Sputnik ko‘chasi, 3. Shartlar — «[Yetkazib berish va to‘lov](delivery)» sahifasida.',
+        'Forma 3D’da: saytda buyurtma bering, +998 99 454-19-13 raqamiga qo‘ng‘iroq qiling yoki Telegram @kemalsen’ga yozing. Kuryer buyurtmani Toshkent bo‘ylab yetkazadi, 14:00 gacha berilgan buyurtma — shu kuni. Olib ketish ham mumkin: Toshkent, Bobur ko‘chasi, 42V yoki Navoiy, Sputnik ko‘chasi, 3. Shartlar — «[Yetkazib berish va to‘lov](delivery)» sahifasida.',
       ],
       [
         'Printerimga mos ehtiyot qismni qanday tanlayman?',
