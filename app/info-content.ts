@@ -11,7 +11,7 @@ export const INFO_FAQ: Record<'contacts' | 'delivery' | 'knowledge', Record<Lang
       "items": [
         [
           "Как быстрее всего с нами связаться?",
-          "Напишите в Telegram @kemalsen или позвоните по номеру +998 99 454-19-13. Мы на связи ежедневно с 09:00 до 21:00. В Telegram удобно прислать фото детали или название модели принтера: так быстрее подобрать то, что нужно."
+          "Напишите в Telegram @kemalsen или позвоните по номеру +998 77 305-19-13. Мы на связи ежедневно с 09:00 до 21:00. В Telegram удобно прислать фото детали или название модели принтера: так быстрее подобрать то, что нужно."
         ],
         [
           "Можно ли забрать заказ самостоятельно?",
@@ -19,7 +19,7 @@ export const INFO_FAQ: Record<'contacts' | 'delivery' | 'knowledge', Record<Lang
         ],
         [
           "Можно ли приехать без заказа и посмотреть товар?",
-          "Нет, витрины у нас нет: все товары продаются только по заказу — на сайте, по телефону +998 99 454-19-13 или в Telegram @kemalsen."
+          "Нет, витрины у нас нет: все товары продаются только по заказу — на сайте, по телефону +998 77 305-19-13 или в Telegram @kemalsen."
         ],
         [
           "Поможете выбрать материал или запчасть?",
@@ -36,7 +36,7 @@ export const INFO_FAQ: Record<'contacts' | 'delivery' | 'knowledge', Record<Lang
       "items": [
         [
           "Biz bilan qanday tezroq bog‘lanish mumkin?",
-          "Telegramda @kemalsen ga yozing yoki +998 99 454-19-13 raqamiga qo‘ng‘iroq qiling. Har kuni 09:00 dan 21:00 gacha aloqadamiz. Telegramda detal rasmini yoki printer modelini yuborish qulay: shunda kerakli narsani tezroq tanlaymiz."
+          "Telegramda @kemalsen ga yozing yoki +998 77 305-19-13 raqamiga qo‘ng‘iroq qiling. Har kuni 09:00 dan 21:00 gacha aloqadamiz. Telegramda detal rasmini yoki printer modelini yuborish qulay: shunda kerakli narsani tezroq tanlaymiz."
         ],
         [
           "Buyurtmani o‘zim olib ketsam bo‘ladimi?",
@@ -44,7 +44,7 @@ export const INFO_FAQ: Record<'contacts' | 'delivery' | 'knowledge', Record<Lang
         ],
         [
           "Buyurtmasiz kelib, mahsulotni ko‘rsam bo‘ladimi?",
-          "Yo‘q, bizda vitrina yo‘q: barcha mahsulotlar faqat buyurtma orqali sotiladi — saytda, +998 99 454-19-13 telefoni yoki Telegram @kemalsen orqali."
+          "Yo‘q, bizda vitrina yo‘q: barcha mahsulotlar faqat buyurtma orqali sotiladi — saytda, +998 77 305-19-13 telefoni yoki Telegram @kemalsen orqali."
         ],
         [
           "Material yoki ehtiyot qism tanlashga yordam berasizmi?",
@@ -208,7 +208,7 @@ export const PARTS_FAQ: Record<Lang, Faq> = {
     items: [
       [
         'Где купить запчасти для Bambu Lab в Ташкенте?',
-        'В Forma 3D: оформите заказ на сайте, позвоните по номеру +998 99 454-19-13 или напишите в Telegram @kemalsen. Курьер привезёт заказ по Ташкенту, при заказе до 14:00 — в тот же день. Можно забрать самовывозом: Ташкент, ул. Бобура, 42В, или Навои, ул. Спутник, 3. Условия — на странице «[Доставка и оплата](delivery)».',
+        'В Forma 3D: оформите заказ на сайте, позвоните по номеру +998 77 305-19-13 или напишите в Telegram @kemalsen. Курьер привезёт заказ по Ташкенту, при заказе до 14:00 — в тот же день. Можно забрать самовывозом: Ташкент, ул. Бобура, 42В, или Навои, ул. Спутник, 3. Условия — на странице «[Доставка и оплата](delivery)».',
       ],
       [
         'Как подобрать запчасть под мой принтер?',
@@ -233,7 +233,7 @@ export const PARTS_FAQ: Record<Lang, Faq> = {
     items: [
       [
         'Toshkentda Bambu Lab ehtiyot qismlarini qayerdan sotib olish mumkin?',
-        'Forma 3D’da: saytda buyurtma bering, +998 99 454-19-13 raqamiga qo‘ng‘iroq qiling yoki Telegram @kemalsen’ga yozing. Kuryer buyurtmani Toshkent bo‘ylab yetkazadi, 14:00 gacha berilgan buyurtma — shu kuni. Olib ketish ham mumkin: Toshkent, Bobur ko‘chasi, 42V yoki Navoiy, Sputnik ko‘chasi, 3. Shartlar — «[Yetkazib berish va to‘lov](delivery)» sahifasida.',
+        'Forma 3D’da: saytda buyurtma bering, +998 77 305-19-13 raqamiga qo‘ng‘iroq qiling yoki Telegram @kemalsen’ga yozing. Kuryer buyurtmani Toshkent bo‘ylab yetkazadi, 14:00 gacha berilgan buyurtma — shu kuni. Olib ketish ham mumkin: Toshkent, Bobur ko‘chasi, 42V yoki Navoiy, Sputnik ko‘chasi, 3. Shartlar — «[Yetkazib berish va to‘lov](delivery)» sahifasida.',
       ],
       [
         'Printerimga mos ehtiyot qismni qanday tanlayman?',

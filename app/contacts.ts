@@ -3,7 +3,7 @@
 // overridden in Railway → Variables (CONTACT_PHONE / CONTACT_TELEGRAM) without a rebuild.
 export type Contacts = {phone: string; telegram: string};
 
-export const DEFAULT_CONTACTS: Contacts = {phone: '+998 99 454-19-13', telegram: 'kemalsen'};
+export const DEFAULT_CONTACTS: Contacts = {phone: '+998 77 305-19-13', telegram: 'kemalsen'};
 
 export const HOURS = {ru: 'Ежедневно 09:00–21:00', uz: 'Har kuni 09:00–21:00', opens: '09:00', closes: '21:00'};
 
