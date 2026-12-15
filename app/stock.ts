@@ -17,8 +17,41 @@ export const ORDER_LEAD_TIME = {ru: '2–3 недели', uz: '2–3 hafta'};
 export const STOCK: Record<string, {qty: number; price: number | null}> = {
   'petg-basic-gray-spool': {qty: 30, price: 175000}, // JD ¥35 → себест. ~113 000; рынок: OLX 180 000
   'petg-basic-black-spool': {qty: 10, price: 175000}, // JD ¥35 → себест. ~113 000; рынок: OLX 180 000
-  'asa-black-spool': {qty: 50, price: 239000}, // JD ¥68 → себест. ~175 000
+  'asa-black-spool': {qty: 50, price: 299000}, // JD ¥68 → себест. ~175 000; 15.12 владелец: 299 000 (bambu.uz от 390 000)
   'paht-cf-black-spool': {qty: 5, price: 1290000}, // JD ¥538 → себест. ~1 050 000
   'hotend-h2-04-hardened': {qty: 4, price: 379000}, // JD ¥90 → себест. ~179 000; Европа ~390 000
   'hotend-h2-06-hardened': {qty: 4, price: 379000}, // JD ¥90 → себест. ~179 000; Европа ~390 000
+};
+
+// Цены «под заказ» (товара нет на складе) — по рынку, утверждено владельцем 15.12.2026.
+// Пластик — по прайсу bambu.uz на 15.12 (рефилл / катушка); хотэнды 199 000 и Textured PEI 249 000 —
+// чуть выше распродаж Ozon (доставка 7–14 дней); AMS — как у bambu.uz.
+// Чего здесь нет — «от 200 000 сум» или «Цена по запросу» (см. FROM_PRICE / NO_FROM_PRICE в catalog.ts).
+export const ORDER_PRICE_BY_MATERIAL: Record<string, {spool: number; refill?: number}> = {
+  'PLA Basic': {spool: 180000, refill: 170000},
+  'PLA Matte': {spool: 205000, refill: 195000},
+  'PETG HF': {spool: 180000, refill: 170000},
+  'PETG Basic': {spool: 180000, refill: 170000},
+  ABS: {spool: 220000},
+  ASA: {spool: 299000},
+  'TPU 95A HF': {spool: 350000},
+  'PLA-CF': {spool: 350000},
+  'PETG-CF': {spool: 410000},
+  PC: {spool: 400000},
+  'PLA Silk': {spool: 255000},
+  'PLA Metal': {spool: 260000},
+  'PLA Sparkle': {spool: 330000},
+  'PLA Wood': {spool: 330000},
+  'PLA Glow': {spool: 330000},
+};
+
+const HOTEND_PRICE = 199000;
+export const ORDER_PRICE_BY_ID: Record<string, number> = {
+  'ams-lite': 3650000,
+  'ams-2-pro': 5100000,
+  'ams-ht': 2890000,
+  'textured-plate': 249000,
+  ...Object.fromEntries(
+    ['hotend-a1-02', 'hotend-a1-04-hardened', 'hotend-a1-04-steel', 'hotend-a1-06', 'hotend-p1-02', 'hotend-p1-04', 'hotend-p1-04-hardened', 'hotend-p1-06', 'hotend-x1-04', 'hotend-x1-04-hardened', 'hotend-x1-06', 'hotend-x1c'].map((id) => [id, HOTEND_PRICE]),
+  ),
 };
