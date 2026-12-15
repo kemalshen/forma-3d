@@ -51,6 +51,7 @@ export const ORDER_PRICE_BY_ID: Record<string, number> = {
   'ams-2-pro': 5100000,
   'ams-ht': 2890000,
   'textured-plate': 249000,
+  'textured-plate-180': 249000, // A1 mini, 15.12 владелец
   ...Object.fromEntries(
     ['hotend-a1-02', 'hotend-a1-04-hardened', 'hotend-a1-04-steel', 'hotend-a1-06', 'hotend-p1-02', 'hotend-p1-04', 'hotend-p1-04-hardened', 'hotend-p1-06', 'hotend-x1-04', 'hotend-x1-04-hardened', 'hotend-x1-06', 'hotend-x1c'].map((id) => [id, HOTEND_PRICE]),
   ),
