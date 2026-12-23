@@ -1,19 +1,29 @@
 import type {MetadataRoute} from 'next';
 import {products} from './catalog';
-import {ARTICLE_SLUGS, LANGS, SITEMAP_PAGES, SITE_URL} from './seo';
+import {ARTICLES} from './articles';
+import {LANGS, SITEMAP_PAGES, SITE_URL} from './seo';
+
+// Дата последнего изменения содержания: по ней Google решает, что обойти заново.
+// Меняйте только при реальной правке. 2026-12-15 — новые цены и телефон на всех страницах.
+const UPDATED = '2026-12-15';
+const UPDATED_BY_PAGE: Record<string, string> = {
+  'catalog/pla': '2026-12-24',
+  'catalog/petg': '2026-12-24',
+};
 
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const entry = (rest: string, priority: number): MetadataRoute.Sitemap =>
+  const entry = (rest: string, priority: number, lastModified = UPDATED_BY_PAGE[rest] ?? UPDATED): MetadataRoute.Sitemap =>
     LANGS.map((lang) => ({
       url: `${SITE_URL}/${lang}${rest ? '/' + rest : ''}`,
+      lastModified,
       priority,
       alternates: {languages: {ru: `${SITE_URL}/ru${rest ? '/' + rest : ''}`, uz: `${SITE_URL}/uz${rest ? '/' + rest : ''}`, 'x-default': `${SITE_URL}/ru${rest ? '/' + rest : ''}`}},
     }));
   return [
     ...SITEMAP_PAGES.flatMap((p) => entry(p, p === '' ? 1 : p.startsWith('catalog') ? 0.9 : 0.5)),
     ...products.flatMap((p) => entry(`product/${p.id}`, 0.8)),
-    ...ARTICLE_SLUGS.flatMap((s) => entry(`knowledge/${s}`, 0.6)),
+    ...ARTICLES.flatMap((a) => entry(`knowledge/${a.slug}`, 0.6, a.modified ?? UPDATED)),
   ];
 }

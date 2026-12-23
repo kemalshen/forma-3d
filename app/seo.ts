@@ -3,7 +3,7 @@ import type {Metadata} from 'next';
 import {products, productBrand, fromPrice, matchesMaterial, type Product} from './catalog';
 import productSeoData from './data/product-seo.json';
 import {ARTICLES, findArticle} from './articles';
-import {MATERIAL_SLUGS, MATERIAL_FILTER, MATERIAL_FAQ, type MaterialSlug} from './material-pages';
+import {MATERIAL_SLUGS, MATERIAL_FILTER, MATERIAL_FAQ, refillPrice, type MaterialSlug} from './material-pages';
 import {PART_SLUGS, PART_FAQ, PART_FILTER, partSlugOf, type PartSlug} from './part-pages';
 import {DEFAULT_CONTACTS, EMAIL, HOURS, LEGAL, PICKUP_POINTS, phoneDigits, type Contacts} from './contacts';
 
@@ -299,25 +299,25 @@ const PAGE_TEXT: Record<string, Record<Lang, PageText>> = {
   },
   'catalog/pla': {
     ru: {
-      title: 'PLA пластик Bambu Lab купить в Ташкенте | Forma 3D',
-      description: 'PLA пластик Bambu Lab 1,75 мм в Ташкенте: PLA Basic и PLA Matte на катушке 1 кг и рефиллом, Silk, Marble, Wood и другие серии. Поможем выбрать цвет.',
+      title: 'PLA пластик Bambu Lab: цена, купить в Ташкенте | Forma 3D',
+      description: `PLA пластик Bambu Lab 1,75 мм в Ташкенте: рефилл 1 кг под заказ от ${refillPrice('PLA Basic')} сум. PLA Basic, Matte, Silk, Wood и другие серии. Поможем выбрать цвет.`,
       h1: 'PLA пластик Bambu Lab для 3D-принтера',
     },
     uz: {
-      title: 'Bambu Lab PLA plastik sotib olish, Toshkent | Forma 3D',
-      description: 'Toshkentda Bambu Lab PLA plastik 1,75 mm: PLA Basic va PLA Matte g‘altakda 1 kg va refill, Silk, Marble, Wood va boshqa seriyalar. Rangni tanlang!',
+      title: 'PLA plastik narxi Toshkentda — Bambu Lab | Forma 3D',
+      description: `Toshkentda Bambu Lab PLA plastik 1,75 mm: refill 1 kg buyurtma asosida ${refillPrice('PLA Basic')} so‘mdan. PLA Basic, Matte, Silk, Wood va boshqa seriyalar. Rangni tanlang!`,
       h1: '3D-printer uchun Bambu Lab PLA plastik',
     },
   },
   'catalog/petg': {
     ru: {
-      title: 'PETG пластик Bambu Lab купить в Ташкенте | Forma 3D',
-      description: 'PETG пластик Bambu Lab 1,75 мм в Ташкенте: PETG HF на катушке 1 кг и рефиллом, PETG Basic и PETG-CF. Прочнее PLA на удар и нагрев. Поможем с выбором.',
+      title: 'PETG пластик Bambu Lab: цена, купить в Ташкенте | Forma 3D',
+      description: `PETG пластик Bambu Lab 1,75 мм в Ташкенте: рефилл 1 кг под заказ от ${refillPrice('PETG Basic')} сум. PETG HF, PETG Basic и PETG-CF. Прочнее PLA на удар и нагрев.`,
       h1: 'PETG пластик Bambu Lab для 3D-принтера',
     },
     uz: {
-      title: 'Bambu Lab PETG plastik sotib olish, Toshkent | Forma 3D',
-      description: 'Toshkentda Bambu Lab PETG plastik 1,75 mm: PETG HF g‘altakda 1 kg va refill, PETG Basic va PETG-CF. Zarba va issiqlikka PLA dan chidamliroq.',
+      title: 'PETG plastik narxi Toshkentda — Bambu Lab | Forma 3D',
+      description: `Toshkentda Bambu Lab PETG plastik 1,75 mm: refill 1 kg buyurtma asosida ${refillPrice('PETG Basic')} so‘mdan. PETG HF, Basic va PETG-CF. Zarba va issiqlikka PLA dan chidamliroq.`,
       h1: '3D-printer uchun Bambu Lab PETG plastik',
     },
   },
@@ -585,6 +585,7 @@ export function articleJsonLd(lang: Lang, slug: string) {
     description: a[lang].description,
     inLanguage: lang === 'uz' ? 'uz-Latn' : 'ru',
     datePublished: a.published,
+    ...(a.modified ? {dateModified: a.modified} : {}),
     mainEntityOfPage: url,
     url,
     author: {'@id': `${SITE_URL}/#organization`, '@type': 'Organization', name: 'Forma 3D'},
