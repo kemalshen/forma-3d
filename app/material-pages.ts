@@ -2,6 +2,8 @@
 // Это тот же каталог филамента с выбранным фильтром материала, плюс свой H1, мета и вводный текст.
 // Факты о материалах — из статей «PETG или PLA» и «Какой филамент выбрать» (данные Bambu Lab), без цен и сроков.
 
+import {ORDER_PRICE_BY_MATERIAL} from './stock';
+
 export type MaterialSlug = 'pla' | 'petg' | 'abs-asa' | 'tpu' | 'engineering';
 // Порядок важен: товар попадает в первую подходящую категорию (PLA-CF — в PLA, PETG-CF — в PETG).
 export const MATERIAL_SLUGS: MaterialSlug[] = ['pla', 'petg', 'abs-asa', 'tpu', 'engineering'];
@@ -116,12 +118,22 @@ const BUY_RU = (m: string) =>
 const BUY_UZ = (m: string) =>
   `Shu yerda, Forma 3D’da: Bambu Lab ${m}, 1,75 mm, shu sahifada jamlangan. Saytda buyurtma bering yoki Telegram @kemalsen’ga yozing — vazifangiz va printeringizga mos seriya va rangni tanlashga yordam beramiz. Toshkent bo‘ylab va O‘zbekiston viloyatlariga yetkazamiz, olib ketish ham mumkin — shartlar «[Yetkazib berish va to‘lov](delivery)» sahifasida.`;
 
+// Цены в ответах «Сколько стоит …» берутся из app/stock.ts (утверждены владельцем), вручную здесь не пишутся.
+const sum = (v: number) => String(v).replace(/\B(?=(\d{3})+$)/g, ' ');
+/** Самая низкая цена раздела: рефилл PLA Basic / PETG Basic, 1 кг, под заказ. */
+export const refillPrice = (m: 'PLA Basic' | 'PETG Basic') => sum(ORDER_PRICE_BY_MATERIAL[m].refill!);
+const priceRu = (m: string) => `${m} — ${sum(ORDER_PRICE_BY_MATERIAL[m].refill!)} сум за рефилл и ${sum(ORDER_PRICE_BY_MATERIAL[m].spool)} сум за катушку`;
+const priceUz = (m: string) => `${m} — refill ${sum(ORDER_PRICE_BY_MATERIAL[m].refill!)} so‘m, g‘altakda ${sum(ORDER_PRICE_BY_MATERIAL[m].spool)} so‘m`;
+const PRICE_RU = (a: string, b: string) => `Под заказ, за 1 кг: ${priceRu(a)}; ${priceRu(b)}. Цена каждой позиции указана в её карточке. Товары с пометкой «Под заказ» привозим за {lead}.`;
+const PRICE_UZ = (a: string, b: string) => `Buyurtma asosida, 1 kg uchun: ${priceUz(a)}; ${priceUz(b)}. Har bir mahsulotning narxi uning sahifasida ko‘rsatilgan. «Buyurtma asosida» belgisi bor mahsulotlarni {lead} ichida olib kelamiz.`;
+
 export const MATERIAL_FAQ: Record<MaterialSlug, {ru: Faq; uz: Faq}> = {
   pla: {
     ru: {
       title: 'Частые вопросы о PLA пластике',
       items: [
         ['Где купить PLA пластик для 3D-принтера в Ташкенте?', BUY_RU('PLA')],
+        ['Сколько стоит PLA пластик Bambu Lab?', PRICE_RU('PLA Basic', 'PLA Matte')],
         ['PLA Basic или PLA Matte — что выбрать?', 'PLA Matte даёт матовую поверхность, на которой слои заметны меньше, — для фигурок, макетов и подарков: [PLA Matte белый](product/pla-matte-white). PLA Basic прочнее: по данным Bambu Lab, прочность на изгиб у него 76 МПа против 53 МПа у PLA Matte — для держателей и кронштейнов берите [PLA Basic](product/pla-basic-black).'],
         ['Какая температура печати у PLA?', 'Для PLA Basic Bambu Lab указывает температуру сопла 190–230 °C. Подбирать её вручную не нужно: выберите в Bambu Studio профиль производителя, и слайсер подставит параметры сам. PLA печатается на любом принтере Bambu Lab, в том числе на A1 и A1 mini без корпуса.'],
         ['Выдерживает ли PLA нагрев и улицу?', 'Хуже, чем PETG: по техническому листу Bambu Lab, температура тепловой деформации PLA Basic — 54–57 °C. Для деталей в машину, на солнце или рядом с батареей лучше [PETG](catalog/petg) или [ASA](catalog/abs-asa) — подробнее в статье «[PETG или PLA](knowledge/petg-ili-pla)».'],
@@ -131,6 +143,7 @@ export const MATERIAL_FAQ: Record<MaterialSlug, {ru: Faq; uz: Faq}> = {
       title: 'PLA plastik haqida ko‘p beriladigan savollar',
       items: [
         ['Toshkentda 3D-printer uchun PLA plastikni qayerdan sotib olish mumkin?', BUY_UZ('PLA')],
+        ['Bambu Lab PLA plastik narxi qancha?', PRICE_UZ('PLA Basic', 'PLA Matte')],
         ['PLA Basic yoki PLA Matte — qaysi birini tanlash kerak?', 'PLA Matte xira sirt beradi, unda qatlamlar kamroq ko‘rinadi — figuralar, maketlar va sovg‘alar uchun: [oq PLA Matte](product/pla-matte-white). PLA Basic mustahkamroq: Bambu Lab ma’lumotlariga ko‘ra, uning egilishdagi mustahkamligi 76 MPa, PLA Matte da esa 53 MPa — ushlagichlar va kronshteynlar uchun [PLA Basic](product/pla-basic-black)ni oling.'],
         ['PLA qanday haroratda bosiladi?', 'PLA Basic uchun Bambu Lab soplo haroratini 190–230 °C deb ko‘rsatadi. Uni qo‘lda tanlash shart emas: Bambu Studio’da ishlab chiqaruvchi profilini tanlang, slayser parametrlarni o‘zi qo‘yadi. PLA har qanday Bambu Lab printerida, jumladan korpussiz A1 va A1 mini’da ham bosiladi.'],
         ['PLA issiqlik va ko‘chaga chidaydimi?', 'PETG dan yomonroq: Bambu Lab texnik varag‘iga ko‘ra, PLA Basic ning issiqlikdan deformatsiyalanish harorati 54–57 °C. Mashina, quyosh yoki batareya yonidagi detallar uchun [PETG](catalog/petg) yoki [ASA](catalog/abs-asa) yaxshiroq — batafsil «[PETG yoki PLA](knowledge/petg-ili-pla)» maqolasida.'],
@@ -142,6 +155,7 @@ export const MATERIAL_FAQ: Record<MaterialSlug, {ru: Faq; uz: Faq}> = {
       title: 'Частые вопросы о PETG пластике',
       items: [
         ['Где купить PETG пластик в Ташкенте?', BUY_RU('PETG')],
+        ['Сколько стоит PETG пластик Bambu Lab?', PRICE_RU('PETG Basic', 'PETG HF')],
         ['Чем PETG отличается от PLA?', 'По данным Bambu Lab, на изгиб базовые версии почти равны: 75 МПа у PETG Basic и 76 МПа у PLA Basic. Зато ударная вязкость у PETG выше — 34,2 против 20,6 кДж/м², и он лучше держит нагрев. PLA проще в печати. Подробное сравнение — в статье «[PETG или PLA](knowledge/petg-ili-pla)».'],
         ['Какая температура печати у PETG?', 'Для PETG HF Bambu Lab указывает температуру сопла 230–260 °C и стол 65–75 °C с клеем. В Bambu Studio выберите профиль именно своей версии — [PETG Basic](product/petg-basic-black-spool) или [PETG HF](product/petg-hf-white), и параметры подставятся сами.'],
         ['Нужно ли сушить PETG?', 'Да. PETG впитывает влагу: для PETG HF Bambu Lab рекомендует сушку перед использованием — 65 °C, 8 часов в сушилке — и хранение при влажности ниже 20%, в пакете с [силикагелем](product/desiccant). Если пластик тянет нити, а поверхность стала шероховатой, его пора просушить. Подробнее — «[Как хранить и сушить филамент](knowledge/kak-hranit-filament)», для сушки подойдёт [сушилка для филамента](product/filament-dryer).'],
@@ -151,6 +165,7 @@ export const MATERIAL_FAQ: Record<MaterialSlug, {ru: Faq; uz: Faq}> = {
       title: 'PETG plastik haqida ko‘p beriladigan savollar',
       items: [
         ['Toshkentda PETG plastikni qayerdan sotib olish mumkin?', BUY_UZ('PETG')],
+        ['Bambu Lab PETG plastik narxi qancha?', PRICE_UZ('PETG Basic', 'PETG HF')],
         ['PETG ning PLA dan farqi nimada?', 'Bambu Lab ma’lumotlariga ko‘ra, egilishda bazaviy versiyalar deyarli teng: PETG Basic da 75 MPa, PLA Basic da 76 MPa. Ammo PETG ning zarbaga chidamliligi yuqoriroq — 34,2 ga qarshi 20,6 kJ/m², va u issiqlikka yaxshiroq chidaydi. PLA esa osonroq bosiladi. Batafsil taqqoslash — «[PETG yoki PLA](knowledge/petg-ili-pla)» maqolasida.'],
         ['PETG qanday haroratda bosiladi?', 'PETG HF uchun Bambu Lab soplo haroratini 230–260 °C, stolni esa yelim bilan 65–75 °C deb ko‘rsatadi. Bambu Studio’da aynan o‘z versiyangiz profilini tanlang — [PETG Basic](product/petg-basic-black-spool) yoki [PETG HF](product/petg-hf-white), parametrlar o‘zi qo‘yiladi.'],
         ['PETG ni quritish kerakmi?', 'Ha. PETG namlikni yutadi: PETG HF uchun Bambu Lab ishlatishdan oldin quritishni — quritgichda 65 °C, 8 soat — va 20% dan past namlikda, [silikagelli](product/desiccant) paketda saqlashni tavsiya qiladi. Agar plastik ip tortsa va sirt g‘adir-budur bo‘lib qolsa, uni quritish vaqti keldi. Batafsil — «[Filamentni saqlash va quritish](knowledge/kak-hranit-filament)», quritish uchun [filament quritgichi](product/filament-dryer) mos keladi.'],
