@@ -83,6 +83,27 @@
     "kind": "color",
     "manufacturerVariant": "Refill / 1kg / Matte Nardo Gray (11104)"
   },
+  "PLA Matte|bone": {
+    "file": "filaments/pla-matte-bone.webp",
+    "source": "Bambu Lab, фото образца PLA Matte; цвет приведён к оттенку",
+    "sourcePage": "https://eu.store.bambulab.com/products/pla-matte",
+    "kind": "color",
+    "manufacturerVariant": "Matte Bone White (11103)"
+  },
+  "PLA Matte|lightblue": {
+    "file": "filaments/pla-matte-lightblue.webp",
+    "source": "Bambu Lab, фото образца PLA Matte; цвет приведён к оттенку",
+    "sourcePage": "https://eu.store.bambulab.com/products/pla-matte",
+    "kind": "color",
+    "manufacturerVariant": "Голубой; точный код уточняет владелец"
+  },
+  "PLA Matte|orange": {
+    "file": "filaments/pla-matte-orange.webp",
+    "source": "Bambu Lab, фото образца PLA Matte; цвет приведён к оттенку",
+    "sourcePage": "https://eu.store.bambulab.com/products/pla-matte",
+    "kind": "color",
+    "manufacturerVariant": "Matte Mandarin Orange (11300)"
+  },
   "PLA Matte|beige": {
     "file": "filaments/pla-matte-beige.png",
     "source": "https://cdn.shopify.com/s/files/1/0645/5876/0155/files/PLAMattedeserttan2.png?v=1717491277",

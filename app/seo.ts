@@ -359,12 +359,12 @@ const PAGE_TEXT: Record<string, Record<Lang, PageText>> = {
   'catalog/tpu': {
     ru: {
       title: 'TPU пластик Bambu Lab купить в Ташкенте | Forma 3D',
-      description: 'Гибкий TPU пластик Bambu Lab 95A HF 1,75 мм в Ташкенте, катушка 1 кг: накладки, амортизаторы, чехлы. Подходит для A1, печать с внешней катушки.',
+      description: 'Гибкий TPU пластик Bambu Lab 1,75 мм в Ташкенте: 95A HF, 85A и TPU for AMS, катушка 1 кг. Для накладок, амортизаторов и чехлов.',
       h1: 'Гибкий TPU пластик Bambu Lab для 3D-принтера',
     },
     uz: {
       title: 'Bambu Lab TPU plastik sotib olish, Toshkent | Forma 3D',
-      description: 'Toshkentda egiluvchan Bambu Lab TPU 95A HF plastik 1,75 mm, g‘altakda 1 kg: qoplamalar, amortizatorlar, g‘iloflar. A1 uchun mos, tashqi g‘altakdan.',
+      description: 'Toshkentda egiluvchan Bambu Lab TPU plastik 1,75 mm: 95A HF, 85A va TPU for AMS, g‘altakda 1 kg. Qoplamalar, amortizatorlar va g‘iloflar uchun.',
       h1: '3D-printer uchun egiluvchan Bambu Lab TPU plastik',
     },
   },

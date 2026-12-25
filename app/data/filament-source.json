@@ -160,6 +160,36 @@
     "price": null
   },
   {
+    "sourceRow": 51,
+    "sourceId": 46,
+    "material": "PLA Matte",
+    "color": "Белый Bone White",
+    "format": "Катушка",
+    "plannedLocation": "Склад",
+    "note": null,
+    "price": null
+  },
+  {
+    "sourceRow": 52,
+    "sourceId": 47,
+    "material": "PLA Matte",
+    "color": "Голубой",
+    "format": "Катушка",
+    "plannedLocation": "Склад",
+    "note": null,
+    "price": null
+  },
+  {
+    "sourceRow": 53,
+    "sourceId": 48,
+    "material": "PLA Matte",
+    "color": "Оранжевый",
+    "format": "Катушка",
+    "plannedLocation": "Склад",
+    "note": null,
+    "price": null
+  },
+  {
     "sourceRow": 22,
     "sourceId": 17,
     "material": "PETG HF",
@@ -340,6 +370,26 @@
     "price": null
   },
   {
+    "sourceRow": 54,
+    "sourceId": 49,
+    "material": "TPU for AMS",
+    "color": "По запросу",
+    "format": "Катушка",
+    "plannedLocation": "Под заказ",
+    "note": null,
+    "price": null
+  },
+  {
+    "sourceRow": 55,
+    "sourceId": 50,
+    "material": "TPU 85A",
+    "color": "По запросу",
+    "format": "Катушка",
+    "plannedLocation": "Под заказ",
+    "note": null,
+    "price": null
+  },
+  {
     "sourceRow": 36,
     "sourceId": 31,
     "material": "PLA-CF",
@@ -443,6 +493,16 @@
     "sourceRow": 46,
     "sourceId": 41,
     "material": "PA6-CF",
+    "color": "По запросу",
+    "format": "Катушка",
+    "plannedLocation": "Под заказ",
+    "note": null,
+    "price": null
+  },
+  {
+    "sourceRow": 56,
+    "sourceId": 51,
+    "material": "PA6-GF",
     "color": "По запросу",
     "format": "Катушка",
     "plannedLocation": "Под заказ",

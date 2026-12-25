@@ -167,6 +167,27 @@
   "title_uz": "Bambu Lab PLA Matte kulrang, refill (g‘altaksiz) | Forma 3D",
   "h1_uz": "Bambu Lab PLA Matte kulrang — refill 1 kg, g‘altaksiz"
  },
+ "pla-matte-bone-spool": {
+  "title_ru": "Bambu Lab PLA Matte Bone White, катушка 1 кг | Forma 3D",
+  "h1_ru": "Bambu Lab PLA Matte белый Bone White — 1 кг на катушке",
+  "kind": "spool",
+  "title_uz": "Bambu Lab PLA Matte Bone White, g‘altakda 1 kg | Forma 3D",
+  "h1_uz": "Bambu Lab PLA Matte Bone White oq — g‘altakda 1 kg"
+ },
+ "pla-matte-lightblue-spool": {
+  "title_ru": "Bambu Lab PLA Matte голубой, катушка 1 кг | Forma 3D",
+  "h1_ru": "Bambu Lab PLA Matte голубой — 1 кг на катушке",
+  "kind": "spool",
+  "title_uz": "Bambu Lab PLA Matte havorang, g‘altakda 1 kg | Forma 3D",
+  "h1_uz": "Bambu Lab PLA Matte havorang — g‘altakda 1 kg"
+ },
+ "pla-matte-orange-spool": {
+  "title_ru": "Bambu Lab PLA Matte оранжевый, катушка 1 кг | Forma 3D",
+  "h1_ru": "Bambu Lab PLA Matte оранжевый — 1 кг на катушке",
+  "kind": "spool",
+  "title_uz": "Bambu Lab PLA Matte to‘q sariq, g‘altakda 1 kg | Forma 3D",
+  "h1_uz": "Bambu Lab PLA Matte to‘q sariq — g‘altakda 1 kg"
+ },
  "pla-matte-beige-spool": {
   "title_ru": "Bambu Lab PLA Matte бежевый, катушка 1 кг | Forma 3D",
   "h1_ru": "Bambu Lab PLA Matte бежевый — 1 кг на катушке",
@@ -327,6 +348,27 @@
   "kind": "spool",
   "title_uz": "Bambu Lab ASA ko‘k, g‘altakda 1 kg | Forma 3D",
   "h1_uz": "Bambu Lab ASA ko‘k — g‘altakda 1 kg"
+ },
+ "tpu-for-ams-request-spool": {
+  "title_ru": "Bambu Lab TPU for AMS под заказ, катушка 1 кг | Forma 3D",
+  "h1_ru": "Bambu Lab TPU for AMS — под заказ, 1 кг на катушке",
+  "kind": "request",
+  "title_uz": "Bambu Lab TPU for AMS buyurtmaga, g‘altakda 1 kg | Forma 3D",
+  "h1_uz": "Bambu Lab TPU for AMS — buyurtmaga, g‘altakda 1 kg"
+ },
+ "tpu-85a-request-spool": {
+  "title_ru": "Bambu Lab TPU 85A под заказ, катушка 1 кг | Forma 3D",
+  "h1_ru": "Bambu Lab TPU 85A — под заказ, 1 кг на катушке",
+  "kind": "request",
+  "title_uz": "Bambu Lab TPU 85A buyurtmaga, g‘altakda 1 kg | Forma 3D",
+  "h1_uz": "Bambu Lab TPU 85A — buyurtmaga, g‘altakda 1 kg"
+ },
+ "pa6-gf-request-spool": {
+  "title_ru": "Bambu Lab PA6-GF под заказ, катушка 1 кг | Forma 3D",
+  "h1_ru": "Bambu Lab PA6-GF — под заказ, 1 кг на катушке",
+  "kind": "request",
+  "title_uz": "Bambu Lab PA6-GF buyurtmaga, g‘altakda 1 kg | Forma 3D",
+  "h1_uz": "Bambu Lab PA6-GF — buyurtmaga, g‘altakda 1 kg"
  },
  "tpu-95a-hf-black-spool": {
   "title_ru": "Bambu Lab TPU 95A HF чёрный, катушка 1 кг | Forma 3D",

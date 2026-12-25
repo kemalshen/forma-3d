@@ -20,14 +20,23 @@ const baseProducts:Product[]=[
 {id:'textured-plate',name:'Textured PEI Plate · X1/P1/A1',material:'Plate',color:'Текстурированная пластина',uzColor:'Teksturali plastina',colorKey:'gold',hex:'#c9ad6b',price:329000,stock:8,image:'plate.webp',type:'parts',weight:'',format:'',models:['A1','P1P','P1S','X1','X1C','X1E']},
 ];
 export const colorOptions:[string,string,string,string][]=[
-['Чёрный','Qora','#222323','black'],['Белый','Oq','#edece5','white'],['Серый','Kulrang','#929595','gray'],['Красный','Qizil','#d3423d','red'],['Синий','Ko‘k','#2478cd','blue'],['Жёлтый','Sariq','#ecd344','yellow'],['Зелёный','Yashil','#3fa866','green'],['Оранжевый','To‘q sariq','#f77f23','orange'],['Бежевый','Bej','#d9c8aa','beige'],['Тёмно-синий','To‘q ko‘k','#243750','navy'],['Прозрачный','Shaffof','#f4f6f3','transparent'],
+['Чёрный','Qora','#222323','black'],['Белый','Oq','#edece5','white'],['Серый','Kulrang','#929595','gray'],['Красный','Qizil','#d3423d','red'],['Синий','Ko‘k','#2478cd','blue'],['Жёлтый','Sariq','#ecd344','yellow'],['Зелёный','Yashil','#3fa866','green'],['Оранжевый','To‘q sariq','#f77f23','orange'],['Бежевый','Bej','#d9c8aa','beige'],['Тёмно-синий','To‘q ko‘k','#243750','navy'],['Прозрачный','Shaffof','#f4f6f3','transparent'],['Голубой','Havorang','#56b7e6','lightblue'],
 ];
+// Оттенки без своей кнопки в фильтре: Bone White находится по кнопке «Белый».
+const extraColors:typeof colorOptions=[['Белый Bone White','Bone White oq','#cbc6b8','bone']];
+export const matchesColor=(p:Product,key:string)=>!key||p.colorKey===key||(key==='white'&&p.colorKey==='bone');
+// Предупреждения о соплах, AMS и сушке — со страниц товаров store.bambulab.com (25.12.2026).
+const FILAMENT_NOTES:Record<string,{ru:string;uz:string}>={
+ 'TPU for AMS':{ru:'Работает со всеми системами AMS, включая AMS lite. Твёрдость 68D — жёстче, чем TPU 95A HF. Не подходит для сопла 0,2 мм. Перед печатью пластик нужно просушить.',uz:'Barcha AMS tizimlari, jumladan AMS lite bilan ishlaydi. Qattiqligi 68D — TPU 95A HF dan qattiqroq. 0,2 mm soplo uchun mos emas. Bosishdan oldin plastikni quritish kerak.'},
+ 'TPU 85A':{ru:'Нужно сопло 0,6 или 0,8 мм: сопла 0,2 и 0,4 мм и High Flow не подходят. Из систем AMS работает только с AMS HT. Перед печатью пластик нужно просушить.',uz:'0,6 yoki 0,8 mm soplo kerak: 0,2 va 0,4 mm hamda High Flow soplolari mos emas. AMS tizimlaridan faqat AMS HT bilan ishlaydi. Bosishdan oldin plastikni quritish kerak.'},
+ 'PA6-GF':{ru:'Нейлон со стекловолокном: нужны закалённое сопло от 0,4 мм и принтер с закрытым корпусом. Работает с AMS, AMS 2 Pro и AMS HT, но не с AMS lite. Перед печатью пластик нужно просушить.',uz:'Shisha tolali neylon: 0,4 mm dan boshlab toblangan soplo va yopiq korpusli printer kerak. AMS, AMS 2 Pro va AMS HT bilan ishlaydi, AMS lite bilan ishlamaydi. Bosishdan oldin plastikni quritish kerak.'},
+};
 const slug=(v:string)=>v.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const identity=(p:Pick<Product,'name'|'colorKey'|'format'>)=>`${p.name}|${p.colorKey}|${p.format}`;
 const existing=new Map(baseProducts.map(p=>[identity(p),p]));
 const imported=new Map<string,Product>();
 for(const row of sourceRows){
- const color=colorOptions.find(c=>c[0]===row.color);
+ const color=[...colorOptions,...extraColors].find(c=>c[0]===row.color);
  const uncertainColor=!color;
  const colorKey=color?.[3]||(row.material==='PLA Silk'?'choice':'request');
  const displayColor=color?.[0]||(row.material==='PLA Silk'?'Цвет на выбор':'Цвет уточняется');
@@ -49,6 +58,7 @@ for(const row of sourceRows){
    models:['PLA Basic','PLA Matte','PETG HF','PETG Basic'].includes(row.material)?PRINTER_MODELS:[],
    sourceRows:[row.sourceRow],availability:row.plannedLocation==='Под заказ'?'order':'unknown',
    compatibilityPending:!['PLA Basic','PLA Matte','PETG HF','PETG Basic'].includes(row.material),
+   partNoteRu:FILAMENT_NOTES[row.material]?.ru,partNoteUz:FILAMENT_NOTES[row.material]?.uz,
    selectionNote:uncertainColor||colorKey==='transparent'||row.material==='PVA / Support W',
   };
   imported.set(key,p);

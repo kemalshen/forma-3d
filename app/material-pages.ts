@@ -67,14 +67,14 @@ export const MATERIAL_INTRO: Record<MaterialSlug, {ru: Intro; uz: Intro}> = {
   },
   tpu: {
     ru: {
-      text: 'TPU (ТПУ, его ещё называют флекс-пластиком) — гибкий пластик для накладок, амортизаторов, ремешков, чехлов и других эластичных деталей. У Bambu Lab это TPU 95A HF, 1,75 мм, на катушке 1 кг. Для серии A1 производитель относит TPU к подходящим материалам. TPU не совместим с AMS — его печатают с внешней катушки. За TPU лучше браться, когда уже есть опыт печати PLA.',
+      text: 'TPU (ТПУ, его ещё называют флекс-пластиком) — гибкий пластик для накладок, амортизаторов, ремешков, чехлов и других эластичных деталей. У Bambu Lab это TPU 95A HF, более мягкий TPU 85A и TPU for AMS, 1,75 мм, на катушке 1 кг. Для серии A1 производитель относит TPU к подходящим материалам. С AMS работает только TPU for AMS, а TPU 95A HF печатают с внешней катушки. За TPU лучше браться, когда уже есть опыт печати PLA.',
       links: [
         {to: 'knowledge/kakoy-filament-vybrat', text: 'какой филамент выбрать'},
         {to: 'knowledge/kak-hranit-filament', text: 'как хранить и сушить филамент'},
       ],
     },
     uz: {
-      text: 'TPU — qoplamalar, amortizatorlar, tasmalar, g‘iloflar va boshqa elastik detallar uchun egiluvchan plastik. Bambu Lab da bu TPU 95A HF, 1,75 mm, g‘altakda 1 kg. A1 seriyasi uchun ishlab chiqaruvchi TPU ni mos materiallar qatoriga kiritadi. TPU AMS bilan mos emas — u tashqi g‘altakdan bosiladi. TPU ga PLA bilan biroz tajriba orttirgandan keyin o‘tgan ma’qul.',
+      text: 'TPU — qoplamalar, amortizatorlar, tasmalar, g‘iloflar va boshqa elastik detallar uchun egiluvchan plastik. Bambu Lab da bu TPU 95A HF, yumshoqroq TPU 85A va TPU for AMS, 1,75 mm, g‘altakda 1 kg. A1 seriyasi uchun ishlab chiqaruvchi TPU ni mos materiallar qatoriga kiritadi. AMS bilan faqat TPU for AMS ishlaydi, TPU 95A HF esa tashqi g‘altakdan bosiladi. TPU ga PLA bilan biroz tajriba orttirgandan keyin o‘tgan ma’qul.',
       links: [
         {to: 'knowledge/kakoy-filament-vybrat', text: 'qaysi filamentni tanlash kerak'},
         {to: 'knowledge/kak-hranit-filament', text: 'filamentni saqlash va quritish'},
@@ -83,14 +83,14 @@ export const MATERIAL_INTRO: Record<MaterialSlug, {ru: Intro; uz: Intro}> = {
   },
   engineering: {
     ru: {
-      text: 'Инженерные пластики — для жёстких и прочных деталей: шестерни, кронштейны, корпуса, детали под нагрузку и нагрев. Здесь собраны композиты Bambu Lab с углеволокном — PLA-CF, PETG-CF, PET-CF, PAHT-CF, PA6-CF — и поликарбонат PC, 1,75 мм, на катушках 0,5 и 1 кг. Композиты с углеволокном абразивны: по данным Bambu Lab, частицы волокна быстро изнашивают стальные сопла и шестерни экструдера, поэтому для них нужен закалённый хотэнд. Для серии A1 производитель не рекомендует PC, PA и композиты с волокном — это материалы для принтеров с закрытым корпусом. Наличие и срок указаны в карточке каждого товара.',
+      text: 'Инженерные пластики — для жёстких и прочных деталей: шестерни, кронштейны, корпуса, детали под нагрузку и нагрев. Здесь собраны композиты Bambu Lab с углеволокном — PLA-CF, PETG-CF, PET-CF, PAHT-CF, PA6-CF, — а также PA6-GF со стекловолокном и поликарбонат PC, 1,75 мм, на катушках 0,5 и 1 кг. Композиты с углеволокном абразивны: по данным Bambu Lab, частицы волокна быстро изнашивают стальные сопла и шестерни экструдера, поэтому для них нужен закалённый хотэнд. Для серии A1 производитель не рекомендует PC, PA и композиты с волокном — это материалы для принтеров с закрытым корпусом. Наличие и срок указаны в карточке каждого товара.',
       links: [
         {to: 'catalog/hotends', text: 'закалённые хотэнды и сопла'},
         {to: 'knowledge/kakoy-filament-vybrat', text: 'какой филамент выбрать'},
       ],
     },
     uz: {
-      text: 'Muhandislik plastiklari — qattiq va mustahkam detallar uchun: tishli g‘ildiraklar, kronshteynlar, korpuslar, yuk va issiqlikka ishlaydigan detallar. Bu yerda uglerod tolali Bambu Lab kompozitlari — PLA-CF, PETG-CF, PET-CF, PAHT-CF, PA6-CF — va polikarbonat PC, 1,75 mm, g‘altakda 0,5 va 1 kg. Uglerod tolali kompozitlar abraziv: Bambu Lab ma’lumotlariga ko‘ra, tola zarralari po‘lat soplo va ekstruder tishli g‘ildiraklarini tez yeyib yuboradi, shuning uchun ularga toblangan hotend kerak. A1 seriyasi uchun ishlab chiqaruvchi PC, PA va tolali kompozitlarni tavsiya etmaydi — bu yopiq korpusli printerlar uchun materiallar. Mavjudligi va muddati har bir mahsulot kartochkasida ko‘rsatilgan.',
+      text: 'Muhandislik plastiklari — qattiq va mustahkam detallar uchun: tishli g‘ildiraklar, kronshteynlar, korpuslar, yuk va issiqlikka ishlaydigan detallar. Bu yerda uglerod tolali Bambu Lab kompozitlari — PLA-CF, PETG-CF, PET-CF, PAHT-CF, PA6-CF, — shuningdek shisha tolali PA6-GF va polikarbonat PC, 1,75 mm, g‘altakda 0,5 va 1 kg. Uglerod tolali kompozitlar abraziv: Bambu Lab ma’lumotlariga ko‘ra, tola zarralari po‘lat soplo va ekstruder tishli g‘ildiraklarini tez yeyib yuboradi, shuning uchun ularga toblangan hotend kerak. A1 seriyasi uchun ishlab chiqaruvchi PC, PA va tolali kompozitlarni tavsiya etmaydi — bu yopiq korpusli printerlar uchun materiallar. Mavjudligi va muddati har bir mahsulot kartochkasida ko‘rsatilgan.',
       links: [
         {to: 'catalog/hotends', text: 'toblangan hotend va soplolar'},
         {to: 'knowledge/kakoy-filament-vybrat', text: 'qaysi filamentni tanlash kerak'},
@@ -196,7 +196,7 @@ export const MATERIAL_FAQ: Record<MaterialSlug, {ru: Faq; uz: Faq}> = {
       items: [
         ['Где купить TPU пластик в Ташкенте?', BUY_RU('гибкий TPU')],
         ['Можно ли печатать TPU на Bambu Lab A1?', 'Да: для серии A1 Bambu Lab относит TPU к подходящим материалам. У Bambu Lab это [TPU 95A HF](product/tpu-95a-hf-black-spool), 1,75 мм, на катушке 1 кг.'],
-        ['Работает ли TPU с AMS?', 'Нет. По данным производителя, TPU 95A HF не совместим ни с одной системой AMS: его печатают с внешнего держателя катушки и одним цветом. Поэтому за TPU лучше браться, когда уже есть опыт печати PLA.'],
+        ['Работает ли TPU с AMS?', 'Со всеми системами AMS, включая AMS lite, работает [TPU for AMS](product/tpu-for-ams-request-spool). [TPU 85A](product/tpu-85a-request-spool) из них совместим только с AMS HT. TPU 95A HF, по данным производителя, не совместим ни с одной системой AMS: его печатают с внешнего держателя катушки и одним цветом. Поэтому за TPU лучше браться, когда уже есть опыт печати PLA.'],
         ['Нужно ли сушить TPU?', 'Да, Bambu Lab рекомендует сушить TPU 95A HF перед использованием; режим указан на этикетке и в техническом листе. Хранить открытую катушку лучше в герметичном пакете с [силикагелем](product/desiccant) — подробнее в статье «[Как хранить и сушить филамент](knowledge/kak-hranit-filament)».'],
       ],
     },
@@ -205,7 +205,7 @@ export const MATERIAL_FAQ: Record<MaterialSlug, {ru: Faq; uz: Faq}> = {
       items: [
         ['Toshkentda TPU plastikni qayerdan sotib olish mumkin?', BUY_UZ('egiluvchan TPU')],
         ['TPU ni Bambu Lab A1’da bosish mumkinmi?', 'Ha: A1 seriyasi uchun Bambu Lab TPU ni mos materiallar qatoriga kiritadi. Bambu Lab’da bu [TPU 95A HF](product/tpu-95a-hf-black-spool), 1,75 mm, g‘altakda 1 kg.'],
-        ['TPU AMS bilan ishlaydimi?', 'Yo‘q. Ishlab chiqaruvchi ma’lumotlariga ko‘ra, TPU 95A HF hech qaysi AMS tizimi bilan mos emas: u tashqi g‘altak ushlagichidan va bitta rangda bosiladi. Shuning uchun TPU ga PLA bilan tajriba orttirgandan keyin o‘tgan ma’qul.'],
+        ['TPU AMS bilan ishlaydimi?', 'Barcha AMS tizimlari, jumladan AMS lite bilan [TPU for AMS](product/tpu-for-ams-request-spool) ishlaydi. [TPU 85A](product/tpu-85a-request-spool) ulardan faqat AMS HT bilan mos. Ishlab chiqaruvchi ma’lumotlariga ko‘ra, TPU 95A HF hech qaysi AMS tizimi bilan mos emas: u tashqi g‘altak ushlagichidan va bitta rangda bosiladi. Shuning uchun TPU ga PLA bilan tajriba orttirgandan keyin o‘tgan ma’qul.'],
         ['TPU ni quritish kerakmi?', 'Ha, Bambu Lab TPU 95A HF ni ishlatishdan oldin quritishni tavsiya qiladi; rejim yorliqda va texnik varaqda ko‘rsatilgan. Ochilgan g‘altakni [silikagelli](product/desiccant) germetik paketda saqlagan ma’qul — batafsil «[Filamentni saqlash va quritish](knowledge/kak-hranit-filament)» maqolasida.'],
       ],
     },
