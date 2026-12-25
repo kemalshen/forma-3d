@@ -29,6 +29,7 @@ export function createParts(existing:Product[],allModels:string[]):Product[]{
  put(7,'hotend-silicone-sock','Силиконовый чехол на хотэнд','Hotend uchun silikon qoplama',{candidates:allModels,selectModel:true,photoKey:'silicone-sock'});
  put(8,'textured-plate-180','Textured PEI Plate · 180 мм','Textured PEI Plate · 180 mm',{label:'A1 mini',models:['A1 mini'],photoKey:'textured-mini'});
  put(9,'textured-plate','Textured PEI Plate · 256 мм','Textured PEI Plate · 256 mm',{label:'A1 / P1 / X1',models:PLATE,photoKey:'textured-256'});
+ put(9,'textured-plate-h2','Textured PEI Plate · H2S / H2D','Textured PEI Plate · H2S / H2D',{label:'H2S / H2D',models:['H2S','H2D'],photoKey:'textured-h2',noteRu:'Двусторонняя пластина с текстурным PEI-покрытием. К принтерам со столом 180 и 256 мм не подходит.',noteUz:'Teksturali PEI qoplamali ikki tomonlama plastina. 180 va 256 mm stolli printerlarga mos emas.'});
  put(10,'smooth-pei-plate','Smooth PEI Plate','Smooth PEI Plate',{group:'smooth-cool-plate',label:'A1 / P1 / X1',models:PLATE,photoKey:'smooth-256'});
  put(10,'cool-plate-supertack','Cool Plate SuperTack','Cool Plate SuperTack',{group:'smooth-cool-plate',label:'A1 / P1 / X1',models:PLATE,photoKey:'supertack-256'});
  put(11,'engineering-plate','Engineering Plate','Engineering Plate',{candidates:[...P1,...X1,'X1E'],selectModel:true,photoKey:'engineering-plate'});
@@ -50,6 +51,8 @@ export function createParts(existing:Product[],allModels:string[]):Product[]{
  put(23,'vacuum-storage-bags','Вакуумные пакеты для катушек','G‘altaklar uchun vakuum paketlar',{label:'Для хранения филамента',models:allModels,brand:''});
  const repairs=[['belts','Ремни','Kamarlar'],['motors','Моторы','Motorlar'],['fans','Вентиляторы','Ventilyatorlar'],['boards','Платы','Platalar'],['extruders','Экструдеры','Ekstruderlar'],['thermistors','Термисторы','Termistorlar'],['cables','Кабели','Kabellar']];
  repairs.forEach(([kind,name,uzName],i)=>put(24+i,`repair-${kind}`,name,uzName,{candidates:allModels,selectModel:true,photoKey:`repair-${kind}`}));
+ put(29,'heater-a1','Нагреватель хотэнда A1','A1 hotend qizdirgichi',{label:'A1 / A1 mini',models:A1,photoKey:'heater-a1',noteRu:'Нагревательный узел с термистором и защёлкой для быстрой замены хотэнда, до 300 °C. Сам хотэнд с соплом в комплект не входит. В коробке: узел, прокладка, 3 винта.',noteUz:'Termistorli va hotendni tez almashtirish uchun qisqichli qizdirish bloki, 300 °C gacha. Soplo bilan hotend to‘plamga kirmaydi. Qutida: blok, qistirma, 3 ta vint.'});
+ put(29,'heater-h2s','Нагреватель хотэнда H2S','H2S hotend qizdirgichi',{label:'H2S',models:['H2S'],photoKey:'heater-h2s',noteRu:'Нагревательный узел с защёлкой для быстрой замены хотэнда. Подходит для H2S и H2S Laser. Сам хотэнд с соплом в комплект не входит. В коробке: узел, 3 винта, теплоизоляция.',noteUz:'Hotendni tez almashtirish uchun qisqichli qizdirish bloki. H2S va H2S Laser uchun mos. Soplo bilan hotend to‘plamga kirmaydi. Qutida: blok, 3 ta vint, issiqlik izolyatsiyasi.'});
  const existingById=new Map(existing.map(p=>[p.id,p]));
  const rows=specs.map(spec=>{
   const row=source.rows.find(r=>r.sourceId===spec.row)!;

@@ -52,6 +52,10 @@ export const IN_TRANSIT: Record<string, {qty: number; price?: number; eta?: {ru:
   'hotend-h2-04-hardened': {qty: 10},
   'hotend-a1-04-hardened': {qty: 6}, // закалённый (подтвердил владелец)
   'textured-plate': {qty: 6},
+  // Запчасти: карточки и цены по «да» владельца 25.12.2026.
+  'heater-h2s': {qty: 1}, // FAH046; в файле заказа помечен «найти», цена оценочная
+  'heater-a1': {qty: 4}, // FAH012
+  'textured-plate-h2': {qty: 1}, // FAP025
 };
 
 // Вес катушки, если он не 1 кг. Отсюда его берут карточка, title, H1, описание, фильтр «Вес» и заказ в Telegram.
@@ -96,6 +100,9 @@ export const ORDER_PRICE_BY_ID: Record<string, number> = {
   'ams-2-pro': 5100000,
   'ams-ht': 2890000,
   'textured-plate': 249000,
+  'heater-h2s': 490000, // Bambu Lab $29,99, Европа 32,99 €; себест. ~386 000
+  'heater-a1': 320000, // Bambu Lab $19,99; себест. ~251 000
+  'textured-plate-h2': 390000, // Европа 59,90 €; себест. от ~252 000
   'textured-plate-180': 249000, // A1 mini, 15.12 владелец
   ...Object.fromEntries(
     ['hotend-a1-02', 'hotend-a1-04-hardened', 'hotend-a1-04-steel', 'hotend-a1-06', 'hotend-p1-02', 'hotend-p1-04', 'hotend-p1-04-hardened', 'hotend-p1-06', 'hotend-x1-04', 'hotend-x1-04-hardened', 'hotend-x1-06', 'hotend-x1c'].map((id) => [id, HOTEND_PRICE]),

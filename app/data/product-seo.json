@@ -489,6 +489,27 @@
   "title_uz": "Textured PEI Plate 256 mm, Bambu Lab A1/P1/X1 | Forma 3D",
   "h1_uz": "Bambu Lab Textured PEI Plate 256 mm bosma stoli"
  },
+ "textured-plate-h2": {
+  "title_ru": "Textured PEI Plate для Bambu Lab H2S и H2D | Forma 3D",
+  "h1_ru": "Печатный стол Bambu Lab Textured PEI Plate для H2S / H2D",
+  "kind": "part",
+  "title_uz": "Bambu Lab H2S va H2D uchun Textured PEI Plate | Forma 3D",
+  "h1_uz": "Bambu Lab H2S / H2D uchun Textured PEI Plate bosma stoli"
+ },
+ "heater-a1": {
+  "title_ru": "Нагреватель хотэнда Bambu Lab A1 и A1 mini | Forma 3D",
+  "h1_ru": "Нагреватель хотэнда для Bambu Lab A1 / A1 mini",
+  "kind": "part",
+  "title_uz": "Bambu Lab A1 va A1 mini hotend qizdirgichi | Forma 3D",
+  "h1_uz": "Bambu Lab A1 / A1 mini uchun hotend qizdirgichi"
+ },
+ "heater-h2s": {
+  "title_ru": "Нагреватель хотэнда для Bambu Lab H2S | Forma 3D",
+  "h1_ru": "Нагреватель хотэнда для Bambu Lab H2S",
+  "kind": "part",
+  "title_uz": "Bambu Lab H2S uchun hotend qizdirgichi | Forma 3D",
+  "h1_uz": "Bambu Lab H2S uchun hotend qizdirgichi"
+ },
  "textured-plate-180": {
   "title_ru": "Textured PEI Plate 180 мм для Bambu Lab A1 mini | Forma 3D",
   "h1_ru": "Печатный стол Bambu Lab Textured PEI Plate 180 мм для A1 mini",

@@ -34,7 +34,7 @@ export const PART_INTRO: Record<PartSlug, {ru: Intro; uz: Intro}> = {
   },
   plates: {
     ru: {
-      text: 'Печатный стол — съёмная пластина на магнитном основании, к которой прилипает первый слой модели. Здесь собраны оригинальные столы Bambu Lab: Textured PEI Plate 180 мм для A1 mini и 256 мм для A1, P1P, P1S, X1 и X1C — текстурированный PEI, дно детали получается шероховатым; Smooth PEI Plate — гладкое глянцевое дно; Cool Plate SuperTack — для PLA, держит деталь без клея; Engineering Plate для P1 и X1 — под инженерные пластики. Стол размером 180 мм подходит только к A1 mini, 256 мм — к остальным моделям. Подберём стол по модели принтера и материалу.',
+      text: 'Печатный стол — съёмная пластина на магнитном основании, к которой прилипает первый слой модели. Здесь собраны оригинальные столы Bambu Lab: Textured PEI Plate 180 мм для A1 mini, 256 мм для A1, P1P, P1S, X1 и X1C и отдельная для H2S и H2D — текстурированный PEI, дно детали получается шероховатым; Smooth PEI Plate — гладкое глянцевое дно; Cool Plate SuperTack — для PLA, держит деталь без клея; Engineering Plate для P1 и X1 — под инженерные пластики. Стол 180 мм подходит только к A1 mini, 256 мм — к A1, P1 и X1, а для H2S и H2D нужен свой. Подберём стол по модели принтера и материалу.',
       links: [
         {to: 'product/glue-stick', text: 'клей-карандаш для стола'},
         {to: 'knowledge/bambu-studio-nastroyka', text: 'как выбрать тип стола в Bambu Studio'},
@@ -42,7 +42,7 @@ export const PART_INTRO: Record<PartSlug, {ru: Intro; uz: Intro}> = {
       ],
     },
     uz: {
-      text: 'Bosma stoli — magnitli asosdagi olinadigan plastina, modelning birinchi qatlami unga yopishadi. Bu yerda original Bambu Lab stollari: A1 mini uchun 180 mm va A1, P1P, P1S, X1, X1C uchun 256 mm Textured PEI Plate — teksturali PEI, detal tagi g‘adir-budur chiqadi; Smooth PEI Plate — silliq yaltiroq tag; Cool Plate SuperTack — PLA uchun, detalni yelimsiz ushlaydi; P1 va X1 uchun Engineering Plate — muhandislik plastiklari uchun. 180 mm stol faqat A1 mini ga, 256 mm — qolgan modellarga mos. Stolni printer modeli va materialga qarab tanlab beramiz.',
+      text: 'Bosma stoli — magnitli asosdagi olinadigan plastina, modelning birinchi qatlami unga yopishadi. Bu yerda original Bambu Lab stollari: A1 mini uchun 180 mm va A1, P1P, P1S, X1, X1C uchun 256 mm, H2S va H2D uchun alohida Textured PEI Plate — teksturali PEI, detal tagi g‘adir-budur chiqadi; Smooth PEI Plate — silliq yaltiroq tag; Cool Plate SuperTack — PLA uchun, detalni yelimsiz ushlaydi; P1 va X1 uchun Engineering Plate — muhandislik plastiklari uchun. 180 mm stol faqat A1 mini ga, 256 mm — A1, P1 va X1 ga mos, H2S va H2D uchun esa o‘z stoli kerak. Stolni printer modeli va materialga qarab tanlab beramiz.',
       links: [
         {to: 'product/glue-stick', text: 'bosma stoli uchun yelim'},
         {to: 'knowledge/bambu-studio-nastroyka', text: 'Bambu Studio’da stol turini tanlash'},
@@ -89,7 +89,7 @@ export const PART_FAQ: Record<PartSlug, {ru: Faq; uz: Faq}> = {
       title: 'Частые вопросы о печатных столах',
       items: [
         ['Где купить печатный стол Bambu Lab в Ташкенте?', WHERE_RU('оригинальные столы Bambu Lab — Textured PEI, Smooth PEI, Cool Plate SuperTack и Engineering Plate —')],
-        ['Какой стол подходит к A1 mini, а какой — к A1, P1S и X1C?', 'Стол 180 мм подходит только к A1 mini: [Textured PEI Plate 180 мм](product/textured-plate-180). К A1, P1P, P1S, X1 и X1C — столы 256 мм, например [Textured PEI Plate 256 мм](product/textured-plate).'],
+        ['Какой стол подходит к A1 mini, а какой — к A1, P1S и X1C?', 'Стол 180 мм подходит только к A1 mini: [Textured PEI Plate 180 мм](product/textured-plate-180). К A1, P1P, P1S, X1 и X1C — столы 256 мм, например [Textured PEI Plate 256 мм](product/textured-plate). К H2S и H2D — [Textured PEI Plate для H2](product/textured-plate-h2).'],
         ['Textured PEI, Smooth PEI или Cool Plate SuperTack — в чём разница?', 'На текстурированном PEI дно детали получается шероховатым, на [Smooth PEI](product/smooth-pei-plate) — гладким и глянцевым. [Cool Plate SuperTack](product/cool-plate-supertack) рассчитан на PLA и держит деталь без клея. [Engineering Plate](product/engineering-plate) для P1 и X1 — под инженерные пластики.'],
         ['Нужно ли указывать тип стола в Bambu Studio?', 'Да: тип стола в Bambu Studio должен совпадать с установленным на принтере — от него зависят температура стола в профиле и рекомендации по клею. Перед печатью Bambu Lab советует мыть стол горячей водой со средством для мытья посуды, тогда первый слой держится лучше. Подробнее — в статье «[Настройка Bambu Studio](knowledge/bambu-studio-nastroyka)».'],
       ],
@@ -98,7 +98,7 @@ export const PART_FAQ: Record<PartSlug, {ru: Faq; uz: Faq}> = {
       title: 'Bosma stollari haqida ko‘p beriladigan savollar',
       items: [
         ['Toshkentda Bambu Lab bosma stolini qayerdan sotib olish mumkin?', WHERE_UZ('original Bambu Lab stollari — Textured PEI, Smooth PEI, Cool Plate SuperTack va Engineering Plate')],
-        ['A1 mini ga qaysi stol, A1, P1S va X1C ga qaysi stol mos keladi?', '180 mm stol faqat A1 mini ga mos: [Textured PEI Plate 180 mm](product/textured-plate-180). A1, P1P, P1S, X1 va X1C uchun — 256 mm stollar, masalan [Textured PEI Plate 256 mm](product/textured-plate).'],
+        ['A1 mini ga qaysi stol, A1, P1S va X1C ga qaysi stol mos keladi?', '180 mm stol faqat A1 mini ga mos: [Textured PEI Plate 180 mm](product/textured-plate-180). A1, P1P, P1S, X1 va X1C uchun — 256 mm stollar, masalan [Textured PEI Plate 256 mm](product/textured-plate). H2S va H2D uchun — [H2 uchun Textured PEI Plate](product/textured-plate-h2).'],
         ['Textured PEI, Smooth PEI yoki Cool Plate SuperTack — farqi nimada?', 'Teksturali PEI da detal tagi g‘adir-budur chiqadi, [Smooth PEI](product/smooth-pei-plate) da — silliq va yaltiroq. [Cool Plate SuperTack](product/cool-plate-supertack) PLA uchun mo‘ljallangan va detalni yelimsiz ushlaydi. P1 va X1 uchun [Engineering Plate](product/engineering-plate) — muhandislik plastiklari uchun.'],
         ['Bambu Studio’da stol turini ko‘rsatish kerakmi?', 'Ha: Bambu Studio’dagi stol turi printerga o‘rnatilgan stolga mos kelishi kerak — profildagi stol harorati va yelim bo‘yicha tavsiyalar shunga bog‘liq. Bosishdan oldin Bambu Lab stolni issiq suv va idish yuvish vositasi bilan yuvishni maslahat beradi — shunda birinchi qatlam yaxshiroq yopishadi. Batafsil — «[Bambu Studio sozlash](knowledge/bambu-studio-nastroyka)» maqolasida.'],
       ],

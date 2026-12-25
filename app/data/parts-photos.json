@@ -135,6 +135,30 @@
     "kind": "family",
     "handle": "bambu-textured-pei-plate"
   },
+  "textured-h2": {
+    "file": "parts/textured-h2.webp",
+    "source": "https://store.bblcdn.com/s7/default/78a01b4047094d93b1f4c40686f5eb94/FAP025.jpg",
+    "sourcePage": "https://eu.store.bambulab.com/products/bambu-textured-pei-plate",
+    "manufacturerVariant": "H2S / H2D (FAP025)",
+    "kind": "variant",
+    "handle": "bambu-textured-pei-plate"
+  },
+  "heater-h2s": {
+    "file": "parts/heater-h2s.webp",
+    "source": "https://store.bblcdn.com/s7/default/0c7b3ff4b72c43c2b1a10f4744924bf2/FAH046.png",
+    "sourcePage": "https://eu.store.bambulab.com/products/hotend-heating-assembly-h2s",
+    "manufacturerVariant": "H2S and H2S Laser (FAH046)",
+    "kind": "variant",
+    "handle": "hotend-heating-assembly-h2s"
+  },
+  "heater-a1": {
+    "file": "parts/heater-a1.webp",
+    "source": "https://store.bblcdn.com/s7/default/0520f904de874b0ba3011525ac5f9464/FAH012-V1.jpg",
+    "sourcePage": "https://eu.store.bambulab.com/products/hotend-heating-assembly-a1-series",
+    "manufacturerVariant": "A1 Series (FAH012)",
+    "kind": "variant",
+    "handle": "hotend-heating-assembly-a1-series"
+  },
   "smooth-256": {
     "file": "parts/smooth-256.png",
     "source": "https://cdn.shopify.com/s/files/1/0645/5876/0155/files/FAP010_SGL001.png?v=1721983117",
