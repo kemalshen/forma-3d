@@ -40,8 +40,8 @@ export const IN_TRANSIT: Record<string, {qty: number; price?: number; eta?: {ru:
   'tpu-95a-hf-black-spool': {qty: 2},
   'pla-matte-black-spool': {qty: 8}, // Charcoal 11101, на катушке (подтвердил владелец)
   // Карточки созданы 25.12.2026 по «да» владельца; цвет TPU for AMS, TPU 85A и PA6-GF не назван.
-  'pla-matte-bone-spool': {qty: 5}, // 11103
-  'pla-matte-lightblue-spool': {qty: 5}, // в заказе «light blue 11503», такого кода у Bambu Lab нет: 11603 Sky Blue или 11601 Ice Blue?
+  'pla-matte-bone-spool': {qty: 5}, // 11103; все PLA Matte на катушке (подтвердил владелец)
+  'pla-matte-lightblue-spool': {qty: 5}, // Sky Blue 11603 (подтвердил владелец; в заказе код 11503 — опечатка)
   'pla-matte-orange-spool': {qty: 5}, // 11300
   'tpu-for-ams-request-spool': {qty: 5},
   'tpu-85a-request-spool': {qty: 1},
