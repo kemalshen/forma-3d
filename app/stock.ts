@@ -38,6 +38,7 @@ export const IN_TRANSIT: Record<string, {qty: number; price?: number; eta?: {ru:
   'asa-blue-spool': {qty: 100}, // то же
   'petg-basic-black-spool': {qty: 20},
   'tpu-95a-hf-black-spool': {qty: 2},
+  'pla-matte-black-spool': {qty: 8}, // Charcoal 11101, на катушке (подтвердил владелец)
   'pla-basic-blue': {qty: 10}, // рефилл, без катушки (подтвердил владелец)
   'pet-cf-request-spool': {qty: 2},
   'hotend-h2-04-hardened': {qty: 10},

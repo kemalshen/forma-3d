@@ -18,6 +18,7 @@ const UPDATED_BY_PAGE: Record<string, string> = {
   'product/petg-basic-black-spool': '2026-12-25',
   'product/asa-black-spool': '2026-12-25',
   'product/asa-white-spool': '2026-12-25',
+  'product/pla-matte-black-spool': '2026-12-25',
   'product/pla-basic-blue': '2026-12-25',
   'product/asa-gray-spool': '2026-12-25',
   'product/asa-blue-spool': '2026-12-25',
