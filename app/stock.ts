@@ -21,7 +21,7 @@ export const ORDER_LEAD_TIME = {ru: '2–3 недели', uz: '2–3 hafta'};
 export const STOCK: Record<string, {qty: number; price: number | null}> = {
   'petg-basic-gray-spool': {qty: 0, price: 175000}, // было 30 шт.; JD ¥35 → себест. ~113 000; рынок: OLX 180 000
   'petg-basic-black-spool': {qty: 0, price: 175000}, // было 10 шт.; JD ¥35 → себест. ~113 000; рынок: OLX 180 000
-  'asa-black-spool': {qty: 0, price: 299000}, // было 50 шт.; JD ¥68 → себест. ~175 000; 15.12 владелец: 299 000 (bambu.uz от 390 000)
+  'asa-black-spool': {qty: 0, price: 349000}, // было 50 шт.; JD ¥68 → себест. ~175 000; 25.12 владелец: 349 000, было 299 000 (bambu.uz от 390 000)
   'paht-cf-black-spool': {qty: 0, price: 580000}, // катушка 0,5 кг (см. SPOOL_KG); 25.12 по рынку: Al-Style 584 200; JD ¥183 → себест. ~404 000. Раньше была 1 кг за 1 290 000
   'hotend-h2-04-hardened': {qty: 0, price: 379000}, // было 4 шт.; JD ¥90 → себест. ~179 000; Европа ~390 000
   'hotend-h2-06-hardened': {qty: 0, price: 379000}, // было 4 шт.; JD ¥90 → себест. ~179 000; Европа ~390 000
@@ -34,7 +34,7 @@ export const STOCK: Record<string, {qty: number; price: number | null}> = {
 export const IN_TRANSIT: Record<string, {qty: number; price?: number; eta?: {ru: string; uz: string}}> = {
   // Заказ 1912202601 (список владельца, 25.12.2026); дата прихода не названа.
   'asa-white-spool': {qty: 50},
-  'asa-gray-spool': {qty: 150}, // карточка создана 25.12.2026, цена 299 000 утверждена владельцем
+  'asa-gray-spool': {qty: 150}, // карточка создана 25.12.2026, цена — ASA в прайсе ниже
   'asa-blue-spool': {qty: 100}, // то же
   'petg-basic-black-spool': {qty: 20},
   'tpu-95a-hf-black-spool': {qty: 2},
@@ -66,7 +66,7 @@ export const ORDER_PRICE_BY_MATERIAL: Record<string, {spool: number; refill?: nu
   'PETG HF': {spool: 180000, refill: 170000},
   'PETG Basic': {spool: 180000, refill: 170000},
   ABS: {spool: 220000},
-  ASA: {spool: 299000},
+  ASA: {spool: 349000},
   'TPU 95A HF': {spool: 350000},
   'PLA-CF': {spool: 330000},
   'PETG-CF': {spool: 410000},
