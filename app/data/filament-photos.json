@@ -279,6 +279,27 @@
     "kind": "family",
     "manufacturerVariant": "Filament with spool / 0.5 kg / Black (70100)"
   },
+  "TPU for AMS|request": {
+    "file": "filaments/tpu-for-ams-request.webp",
+    "source": "https://store.bblcdn.eu/s4/default/0fc8585c42d44d5bafcf80eba5b4e4f0.jpg",
+    "sourcePage": "https://eu.store.bambulab.com/products/tpu-for-ams",
+    "kind": "family",
+    "manufacturerVariant": "Filament with spool / 1 kg / Black (53101)"
+  },
+  "TPU 85A|request": {
+    "file": "filaments/tpu-85a-request.webp",
+    "source": "https://store.bblcdn.com/s7/default/ca1edf855bc34e54b96cf61ae8274926/BLACK.jpg",
+    "sourcePage": "https://eu.store.bambulab.com/products/tpu-85a-tpu-90a",
+    "kind": "family",
+    "manufacturerVariant": "Filament with spool / 1 kg / Black (51107)"
+  },
+  "PA6-GF|request": {
+    "file": "filaments/pa6-gf-request.webp",
+    "source": "https://store.bblcdn.com/s7/default/fdf8e820af5a4be6803a9c814c7d9821/JP35970c.jpg",
+    "sourcePage": "https://eu.store.bambulab.com/products/pa6-gf",
+    "kind": "family",
+    "manufacturerVariant": "Filament with spool / 1 kg / Black (72104)"
+  },
   "PA6-CF|request": {
     "file": "filaments/pa6-cf-request.png",
     "source": "https://cdn.shopify.com/s/files/1/0645/5876/0155/files/PA6-CF.png?v=1693188546",

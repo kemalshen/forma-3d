@@ -78,7 +78,7 @@ export const ORDER_PRICE_BY_MATERIAL: Record<string, {spool: number; refill?: nu
   'TPU 95A HF': {spool: 350000},
   'TPU for AMS': {spool: 320000}, // bambu.uz 320 000; себест. ~248 000
   'TPU 85A': {spool: 380000}, // bambu.uz и Robozaar 380 000; себест. ~308 000
-  'PA6-GF': {spool: 379500}, // Al-Style 379 500; себест. ~389 000 — ниже себестоимости!
+  'PA6-GF': {spool: 450000}, // 25.12 владелец; себест. ~389 000, Al-Style 379 500
   'PLA-CF': {spool: 330000},
   'PETG-CF': {spool: 410000},
   PC: {spool: 400000},

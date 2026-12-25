@@ -67,14 +67,14 @@ export const MATERIAL_INTRO: Record<MaterialSlug, {ru: Intro; uz: Intro}> = {
   },
   tpu: {
     ru: {
-      text: 'TPU (ТПУ, его ещё называют флекс-пластиком) — гибкий пластик для накладок, амортизаторов, ремешков, чехлов и других эластичных деталей. У Bambu Lab это TPU 95A HF, более мягкий TPU 85A и TPU for AMS, 1,75 мм, на катушке 1 кг. Для серии A1 производитель относит TPU к подходящим материалам. С AMS работает только TPU for AMS, а TPU 95A HF печатают с внешней катушки. За TPU лучше браться, когда уже есть опыт печати PLA.',
+      text: 'TPU (ТПУ, его ещё называют флекс-пластиком) — гибкий пластик для накладок, амортизаторов, ремешков, чехлов и других эластичных деталей. У Bambu Lab это TPU 95A HF, более мягкий TPU 85A и TPU for AMS, 1,75 мм, на катушке 1 кг. Для серии A1 производитель относит TPU к подходящим материалам. Со всеми системами AMS работает только TPU for AMS, а TPU 95A HF печатают с внешней катушки. За TPU лучше браться, когда уже есть опыт печати PLA.',
       links: [
         {to: 'knowledge/kakoy-filament-vybrat', text: 'какой филамент выбрать'},
         {to: 'knowledge/kak-hranit-filament', text: 'как хранить и сушить филамент'},
       ],
     },
     uz: {
-      text: 'TPU — qoplamalar, amortizatorlar, tasmalar, g‘iloflar va boshqa elastik detallar uchun egiluvchan plastik. Bambu Lab da bu TPU 95A HF, yumshoqroq TPU 85A va TPU for AMS, 1,75 mm, g‘altakda 1 kg. A1 seriyasi uchun ishlab chiqaruvchi TPU ni mos materiallar qatoriga kiritadi. AMS bilan faqat TPU for AMS ishlaydi, TPU 95A HF esa tashqi g‘altakdan bosiladi. TPU ga PLA bilan biroz tajriba orttirgandan keyin o‘tgan ma’qul.',
+      text: 'TPU — qoplamalar, amortizatorlar, tasmalar, g‘iloflar va boshqa elastik detallar uchun egiluvchan plastik. Bambu Lab da bu TPU 95A HF, yumshoqroq TPU 85A va TPU for AMS, 1,75 mm, g‘altakda 1 kg. A1 seriyasi uchun ishlab chiqaruvchi TPU ni mos materiallar qatoriga kiritadi. Barcha AMS tizimlari bilan faqat TPU for AMS ishlaydi, TPU 95A HF esa tashqi g‘altakdan bosiladi. TPU ga PLA bilan biroz tajriba orttirgandan keyin o‘tgan ma’qul.',
       links: [
         {to: 'knowledge/kakoy-filament-vybrat', text: 'qaysi filamentni tanlash kerak'},
         {to: 'knowledge/kak-hranit-filament', text: 'filamentni saqlash va quritish'},
