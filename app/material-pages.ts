@@ -196,7 +196,7 @@ export const MATERIAL_FAQ: Record<MaterialSlug, {ru: Faq; uz: Faq}> = {
       items: [
         ['Где купить TPU пластик в Ташкенте?', BUY_RU('гибкий TPU')],
         ['Можно ли печатать TPU на Bambu Lab A1?', 'Да: для серии A1 Bambu Lab относит TPU к подходящим материалам. У Bambu Lab это [TPU 95A HF](product/tpu-95a-hf-black-spool), 1,75 мм, на катушке 1 кг.'],
-        ['Работает ли TPU с AMS?', 'Со всеми системами AMS, включая AMS lite, работает [TPU for AMS](product/tpu-for-ams-request-spool). [TPU 85A](product/tpu-85a-request-spool) из них совместим только с AMS HT. TPU 95A HF, по данным производителя, не совместим ни с одной системой AMS: его печатают с внешнего держателя катушки и одним цветом. Поэтому за TPU лучше браться, когда уже есть опыт печати PLA.'],
+        ['Работает ли TPU с AMS?', 'Со всеми системами AMS, включая AMS lite, работает [TPU for AMS](product/tpu-for-ams-black-spool). [TPU 85A](product/tpu-85a-black-spool) из них совместим только с AMS HT. TPU 95A HF, по данным производителя, не совместим ни с одной системой AMS: его печатают с внешнего держателя катушки и одним цветом. Поэтому за TPU лучше браться, когда уже есть опыт печати PLA.'],
         ['Нужно ли сушить TPU?', 'Да, Bambu Lab рекомендует сушить TPU 95A HF перед использованием; режим указан на этикетке и в техническом листе. Хранить открытую катушку лучше в герметичном пакете с [силикагелем](product/desiccant) — подробнее в статье «[Как хранить и сушить филамент](knowledge/kak-hranit-filament)».'],
       ],
     },
@@ -205,7 +205,7 @@ export const MATERIAL_FAQ: Record<MaterialSlug, {ru: Faq; uz: Faq}> = {
       items: [
         ['Toshkentda TPU plastikni qayerdan sotib olish mumkin?', BUY_UZ('egiluvchan TPU')],
         ['TPU ni Bambu Lab A1’da bosish mumkinmi?', 'Ha: A1 seriyasi uchun Bambu Lab TPU ni mos materiallar qatoriga kiritadi. Bambu Lab’da bu [TPU 95A HF](product/tpu-95a-hf-black-spool), 1,75 mm, g‘altakda 1 kg.'],
-        ['TPU AMS bilan ishlaydimi?', 'Barcha AMS tizimlari, jumladan AMS lite bilan [TPU for AMS](product/tpu-for-ams-request-spool) ishlaydi. [TPU 85A](product/tpu-85a-request-spool) ulardan faqat AMS HT bilan mos. Ishlab chiqaruvchi ma’lumotlariga ko‘ra, TPU 95A HF hech qaysi AMS tizimi bilan mos emas: u tashqi g‘altak ushlagichidan va bitta rangda bosiladi. Shuning uchun TPU ga PLA bilan tajriba orttirgandan keyin o‘tgan ma’qul.'],
+        ['TPU AMS bilan ishlaydimi?', 'Barcha AMS tizimlari, jumladan AMS lite bilan [TPU for AMS](product/tpu-for-ams-black-spool) ishlaydi. [TPU 85A](product/tpu-85a-black-spool) ulardan faqat AMS HT bilan mos. Ishlab chiqaruvchi ma’lumotlariga ko‘ra, TPU 95A HF hech qaysi AMS tizimi bilan mos emas: u tashqi g‘altak ushlagichidan va bitta rangda bosiladi. Shuning uchun TPU ga PLA bilan tajriba orttirgandan keyin o‘tgan ma’qul.'],
         ['TPU ni quritish kerakmi?', 'Ha, Bambu Lab TPU 95A HF ni ishlatishdan oldin quritishni tavsiya qiladi; rejim yorliqda va texnik varaqda ko‘rsatilgan. Ochilgan g‘altakni [silikagelli](product/desiccant) germetik paketda saqlagan ma’qul — batafsil «[Filamentni saqlash va quritish](knowledge/kak-hranit-filament)» maqolasida.'],
       ],
     },

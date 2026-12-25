@@ -6,6 +6,9 @@ const REMOVED_PRODUCTS: Record<string, string> = {
   "hotend-h2c": "hotend-h2-04-hardened",
   "hotend-p2s": "hotend-h2-04-hardened",
   "paht-cf-request-spool": "paht-cf-black-spool",
+  "tpu-for-ams-request-spool": "tpu-for-ams-black-spool",
+  "tpu-85a-request-spool": "tpu-85a-black-spool",
+  "pa6-gf-request-spool": "pa6-gf-black-spool",
 };
 
 const nextConfig: NextConfig = {

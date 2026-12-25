@@ -349,26 +349,26 @@
   "title_uz": "Bambu Lab ASA ko‘k, g‘altakda 1 kg | Forma 3D",
   "h1_uz": "Bambu Lab ASA ko‘k — g‘altakda 1 kg"
  },
- "tpu-for-ams-request-spool": {
-  "title_ru": "Bambu Lab TPU for AMS под заказ, катушка 1 кг | Forma 3D",
-  "h1_ru": "Bambu Lab TPU for AMS — под заказ, 1 кг на катушке",
-  "kind": "request",
-  "title_uz": "Bambu Lab TPU for AMS buyurtmaga, g‘altakda 1 kg | Forma 3D",
-  "h1_uz": "Bambu Lab TPU for AMS — buyurtmaga, g‘altakda 1 kg"
+ "tpu-for-ams-black-spool": {
+  "title_ru": "Bambu Lab TPU for AMS чёрный, катушка 1 кг | Forma 3D",
+  "h1_ru": "Bambu Lab TPU for AMS чёрный — 1 кг на катушке",
+  "kind": "spool",
+  "title_uz": "Bambu Lab TPU for AMS qora, g‘altakda 1 kg | Forma 3D",
+  "h1_uz": "Bambu Lab TPU for AMS qora — g‘altakda 1 kg"
  },
- "tpu-85a-request-spool": {
-  "title_ru": "Bambu Lab TPU 85A под заказ, катушка 1 кг | Forma 3D",
-  "h1_ru": "Bambu Lab TPU 85A — под заказ, 1 кг на катушке",
-  "kind": "request",
-  "title_uz": "Bambu Lab TPU 85A buyurtmaga, g‘altakda 1 kg | Forma 3D",
-  "h1_uz": "Bambu Lab TPU 85A — buyurtmaga, g‘altakda 1 kg"
+ "tpu-85a-black-spool": {
+  "title_ru": "Bambu Lab TPU 85A чёрный, катушка 1 кг | Forma 3D",
+  "h1_ru": "Bambu Lab TPU 85A чёрный — 1 кг на катушке",
+  "kind": "spool",
+  "title_uz": "Bambu Lab TPU 85A qora, g‘altakda 1 kg | Forma 3D",
+  "h1_uz": "Bambu Lab TPU 85A qora — g‘altakda 1 kg"
  },
- "pa6-gf-request-spool": {
-  "title_ru": "Bambu Lab PA6-GF под заказ, катушка 1 кг | Forma 3D",
-  "h1_ru": "Bambu Lab PA6-GF — под заказ, 1 кг на катушке",
-  "kind": "request",
-  "title_uz": "Bambu Lab PA6-GF buyurtmaga, g‘altakda 1 kg | Forma 3D",
-  "h1_uz": "Bambu Lab PA6-GF — buyurtmaga, g‘altakda 1 kg"
+ "pa6-gf-black-spool": {
+  "title_ru": "Bambu Lab PA6-GF чёрный, катушка 1 кг | Forma 3D",
+  "h1_ru": "Bambu Lab PA6-GF чёрный — 1 кг на катушке",
+  "kind": "spool",
+  "title_uz": "Bambu Lab PA6-GF qora, g‘altakda 1 kg | Forma 3D",
+  "h1_uz": "Bambu Lab PA6-GF qora — g‘altakda 1 kg"
  },
  "tpu-95a-hf-black-spool": {
   "title_ru": "Bambu Lab TPU 95A HF чёрный, катушка 1 кг | Forma 3D",

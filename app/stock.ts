@@ -39,13 +39,13 @@ export const IN_TRANSIT: Record<string, {qty: number; price?: number; eta?: {ru:
   'petg-basic-black-spool': {qty: 20},
   'tpu-95a-hf-black-spool': {qty: 2},
   'pla-matte-black-spool': {qty: 8}, // Charcoal 11101, на катушке (подтвердил владелец)
-  // Карточки созданы 25.12.2026 по «да» владельца; цвет TPU for AMS, TPU 85A и PA6-GF не назван.
+  // Карточки созданы 25.12.2026 по «да» владельца; TPU for AMS, TPU 85A и PA6-GF чёрные (подтвердил владелец).
   'pla-matte-bone-spool': {qty: 5}, // 11103; все PLA Matte на катушке (подтвердил владелец)
   'pla-matte-lightblue-spool': {qty: 5}, // Sky Blue 11603 (подтвердил владелец; в заказе код 11503 — опечатка)
   'pla-matte-orange-spool': {qty: 5}, // 11300
-  'tpu-for-ams-request-spool': {qty: 5},
-  'tpu-85a-request-spool': {qty: 1},
-  'pa6-gf-request-spool': {qty: 2},
+  'tpu-for-ams-black-spool': {qty: 5},
+  'tpu-85a-black-spool': {qty: 1},
+  'pa6-gf-black-spool': {qty: 2},
   'pla-basic-blue': {qty: 10}, // рефилл, без катушки (подтвердил владелец)
   'pet-cf-request-spool': {qty: 2, price: 1050000}, // 1 кг; 25.12 по рынку: Wildberries.uz 0,5 кг 496 900–562 100, Яндекс Маркет 1 кг 1 584 801; себест. ~781 000
   'paht-cf-black-spool': {qty: 40}, // 0,5 кг
