@@ -1,4 +1,4 @@
-import {ORDER_LEAD_TIME} from './stock';
+import {ANY_IN_STOCK, ORDER_LEAD_TIME} from './stock';
 import type {Metadata} from 'next';
 import {products, productBrand, fromPrice, matchesMaterial, type Product} from './catalog';
 import productSeoData from './data/product-seo.json';
@@ -240,36 +240,48 @@ const PAGE_TEXT: Record<string, Record<Lang, PageText>> = {
   '': {
     ru: {
       title: 'Филамент и запчасти Bambu Lab в Ташкенте | Forma 3D',
-      description: 'Оригинальный филамент Bambu Lab, хотэнды, столы и запчасти в Ташкенте. Доставка в день заказа или на следующий, опт для бизнеса. Выберите материал в каталоге.',
+      description: ANY_IN_STOCK
+        ? 'Оригинальный филамент Bambu Lab, хотэнды, столы и запчасти в Ташкенте. Доставка в день заказа или на следующий, опт для бизнеса. Выберите материал в каталоге.'
+        : 'Оригинальный филамент Bambu Lab, хотэнды, столы и запчасти в Ташкенте. Партия в пути, можно заказать заранее, опт для бизнеса. Выберите материал в каталоге.',
       h1: 'Филамент и запчасти Bambu Lab в Ташкенте',
     },
     uz: {
       title: 'Bambu Lab filament va ehtiyot qismlar Toshkentda | Forma 3D',
-      description: 'Original Bambu Lab filamenti, hotendlar, stollar va ehtiyot qismlar Toshkentda. Buyurtma kuni yoki ertasiga yetkazamiz, biznes uchun ulgurji. Katalogni ko‘ring!',
+      description: ANY_IN_STOCK
+        ? 'Original Bambu Lab filamenti, hotendlar, stollar va ehtiyot qismlar Toshkentda. Buyurtma kuni yoki ertasiga yetkazamiz, biznes uchun ulgurji. Katalogni ko‘ring!'
+        : 'Original Bambu Lab filamenti, hotendlar, stollar va ehtiyot qismlar Toshkentda. Partiya yo‘lda, oldindan buyurtma, biznes uchun ulgurji. Katalogni ko‘ring!',
       h1: 'Toshkentda Bambu Lab filamenti va ehtiyot qismlari',
     },
   },
   catalog: {
     ru: {
       title: 'Пластик для 3D-принтера Bambu Lab в Ташкенте | Forma 3D',
-      description: 'Пластик для 3D-принтера — филамент Bambu Lab 1,75 мм в Ташкенте: PLA, PETG, ABS, ASA, TPU и инженерные пластики. Доставка в день заказа или на следующий.',
+      description: ANY_IN_STOCK
+        ? 'Пластик для 3D-принтера — филамент Bambu Lab 1,75 мм в Ташкенте: PLA, PETG, ABS, ASA, TPU и инженерные пластики. Доставка в день заказа или на следующий.'
+        : 'Пластик для 3D-принтера — филамент Bambu Lab 1,75 мм в Ташкенте: PLA, PETG, ABS, ASA, TPU и инженерные пластики. Партия в пути, можно заказать.',
       h1: 'Филамент Bambu Lab для 3D-принтера',
     },
     uz: {
       title: 'Bambu Lab filament sotib olish, Toshkent | Forma 3D',
-      description: 'Toshkentda Bambu Lab filamenti 1,75 mm: PLA, PETG, ABS, ASA, TPU va muhandislik plastiklari. Buyurtma kuni yoki ertasiga yetkazamiz. Rangni tanlang!',
+      description: ANY_IN_STOCK
+        ? 'Toshkentda Bambu Lab filamenti 1,75 mm: PLA, PETG, ABS, ASA, TPU va muhandislik plastiklari. Buyurtma kuni yoki ertasiga yetkazamiz. Rangni tanlang!'
+        : 'Toshkentda Bambu Lab filamenti 1,75 mm: PLA, PETG, ABS, ASA, TPU va muhandislik plastiklari. Yangi partiya yo‘lda, oldindan buyurtma. Rangni tanlang!',
       h1: '3D-printer uchun Bambu Lab filamenti',
     },
   },
   'catalog/parts': {
     ru: {
       title: 'Запчасти Bambu Lab в Ташкенте — хотэнды, столы | Forma 3D',
-      description: 'Хотэнды и сопла, печатные столы, AMS и детали для ремонта Bambu Lab A1, P1S, X1C, H2D. Доставка по Ташкенту в день заказа или на следующий. Подберём по модели.',
+      description: ANY_IN_STOCK
+        ? 'Хотэнды и сопла, печатные столы, AMS и детали для ремонта Bambu Lab A1, P1S, X1C, H2D. Доставка по Ташкенту в день заказа или на следующий. Подберём по модели.'
+        : 'Хотэнды и сопла, печатные столы, AMS и детали для ремонта Bambu Lab A1, P1S, X1C, H2D. Партия в пути, можно заказать заранее. Подберём по модели.',
       h1: 'Запчасти и расходники для Bambu Lab',
     },
     uz: {
       title: 'Bambu Lab ehtiyot qismlari Toshkentda | Forma 3D',
-      description: 'Bambu Lab A1, P1S, X1C, H2D uchun hotend va soplolar, bosma stollari, AMS qismlari. Toshkentda buyurtma kuni yoki ertasiga yetkazamiz. Modelga qarab tanlaymiz.',
+      description: ANY_IN_STOCK
+        ? 'Bambu Lab A1, P1S, X1C, H2D uchun hotend va soplolar, bosma stollari, AMS qismlari. Toshkentda buyurtma kuni yoki ertasiga yetkazamiz. Modelga qarab tanlaymiz.'
+        : 'Bambu Lab A1, P1S, X1C, H2D uchun hotend va soplolar, bosma stollari, AMS qismlari. Partiya yo‘lda, oldindan buyurtma mumkin. Modelga qarab tanlaymiz.',
       h1: 'Bambu Lab uchun ehtiyot qismlar va sarf materiallari',
     },
   },
@@ -372,12 +384,16 @@ const PAGE_TEXT: Record<string, Record<Lang, PageText>> = {
   delivery: {
     ru: {
       title: 'Доставка филамента по Ташкенту и оплата | Forma 3D',
-      description: 'Доставка по Ташкенту в день заказа или на следующий, отправка в регионы, самовывоз в Ташкенте и Навои. Оплата Payme, Click, Humo. Узнайте условия.',
+      description: ANY_IN_STOCK
+        ? 'Доставка по Ташкенту в день заказа или на следующий, отправка в регионы, самовывоз в Ташкенте и Навои. Оплата Payme, Click, Humo. Узнайте условия.'
+        : 'Доставка курьером по Ташкенту, отправка в регионы, самовывоз в Ташкенте и Навои. Оплата Payme, Click, Humo. Узнайте условия.',
       h1: 'Доставка и оплата филамента по Ташкенту и Узбекистану',
     },
     uz: {
       title: 'Toshkent bo‘ylab filament yetkazish va to‘lov | Forma 3D',
-      description: 'Filamentni Toshkent bo‘ylab buyurtma kuni yoki ertasiga yetkazamiz, viloyatlarga jo‘natamiz. Olib ketish: Toshkent va Navoiy. To‘lov: Payme, Click, Humo.',
+      description: ANY_IN_STOCK
+        ? 'Filamentni Toshkent bo‘ylab buyurtma kuni yoki ertasiga yetkazamiz, viloyatlarga jo‘natamiz. Olib ketish: Toshkent va Navoiy. To‘lov: Payme, Click, Humo.'
+        : 'Filamentni Toshkent bo‘ylab kuryer orqali yetkazamiz, viloyatlarga jo‘natamiz. Olib ketish: Toshkent va Navoiy. To‘lov: Payme, Click, Humo.',
       h1: 'Toshkent va O‘zbekiston bo‘ylab yetkazish va to‘lov',
     },
   },

@@ -1,6 +1,8 @@
 // SEO-тексты страниц /contacts, /delivery, /knowledge (ТЗ SEO от 2026-10-30).
 // Ссылки в тексте: [анкор](путь без языка). {lead} — срок «под заказ» из ORDER_LEAD_TIME (stock.ts).
 
+import {ANY_IN_STOCK} from './stock';
+
 type Lang = 'ru' | 'uz';
 type Faq = {title: string; items: [string, string][]};
 
@@ -15,7 +17,9 @@ export const INFO_FAQ: Record<'contacts' | 'delivery' | 'knowledge', Record<Lang
         ],
         [
           "Можно ли забрать заказ самостоятельно?",
-          "Да, самовывоз бесплатный. Пункты выдачи: Ташкент, ул. Бобура, 42В, и Навои, ул. Спутник, 3, ежедневно с 09:00 до 21:00. Заказ можно забрать через час после того, как менеджер его подтвердит. Подробнее о сроках и оплате — на странице «[Доставка и оплата](delivery)». Пункты выдачи — это наш офис, поэтому заказ передаём у входа."
+          ANY_IN_STOCK
+            ? "Да, самовывоз бесплатный. Пункты выдачи: Ташкент, ул. Бобура, 42В, и Навои, ул. Спутник, 3, ежедневно с 09:00 до 21:00. Заказ можно забрать через час после того, как менеджер его подтвердит. Подробнее о сроках и оплате — на странице «[Доставка и оплата](delivery)». Пункты выдачи — это наш офис, поэтому заказ передаём у входа."
+            : "Да, самовывоз бесплатный. Пункты выдачи: Ташкент, ул. Бобура, 42В, и Навои, ул. Спутник, 3, ежедневно с 09:00 до 21:00. Сейчас всё распродано, новая партия в пути: менеджер сообщит, когда заказ можно будет забрать. Подробнее о сроках и оплате — на странице «[Доставка и оплата](delivery)». Пункты выдачи — это наш офис, поэтому заказ передаём у входа."
         ],
         [
           "Можно ли приехать без заказа и посмотреть товар?",
@@ -40,7 +44,9 @@ export const INFO_FAQ: Record<'contacts' | 'delivery' | 'knowledge', Record<Lang
         ],
         [
           "Buyurtmani o‘zim olib ketsam bo‘ladimi?",
-          "Ha, olib ketish bepul. Punktlar: Toshkent, Bobur ko‘chasi, 42V va Navoiy, Sputnik ko‘chasi, 3, har kuni 09:00 dan 21:00 gacha. Menejer buyurtmani tasdiqlaganidan bir soat o‘tib uni olib ketishingiz mumkin. Muddat va to‘lov haqida batafsil — «[Yetkazish va to‘lov](delivery)» sahifasida. Olib ketish punktlari — bizning ofisimiz, shuning uchun buyurtmani kirish oldida topshiramiz."
+          ANY_IN_STOCK
+            ? "Ha, olib ketish bepul. Punktlar: Toshkent, Bobur ko‘chasi, 42V va Navoiy, Sputnik ko‘chasi, 3, har kuni 09:00 dan 21:00 gacha. Menejer buyurtmani tasdiqlaganidan bir soat o‘tib uni olib ketishingiz mumkin. Muddat va to‘lov haqida batafsil — «[Yetkazish va to‘lov](delivery)» sahifasida. Olib ketish punktlari — bizning ofisimiz, shuning uchun buyurtmani kirish oldida topshiramiz."
+            : "Ha, olib ketish bepul. Punktlar: Toshkent, Bobur ko‘chasi, 42V va Navoiy, Sputnik ko‘chasi, 3, har kuni 09:00 dan 21:00 gacha. Hozir hammasi sotilgan, yangi partiya yo‘lda: buyurtmani qachon olib ketish mumkinligini menejer xabar qiladi. Muddat va to‘lov haqida batafsil — «[Yetkazish va to‘lov](delivery)» sahifasida. Olib ketish punktlari — bizning ofisimiz, shuning uchun buyurtmani kirish oldida topshiramiz."
         ],
         [
           "Buyurtmasiz kelib, mahsulotni ko‘rsam bo‘ladimi?",
@@ -67,7 +73,9 @@ export const INFO_FAQ: Record<'contacts' | 'delivery' | 'knowledge', Record<Lang
         ],
         [
           "Успею ли я получить филамент сегодня?",
-          "По Ташкенту — да, если оформить заказ до 14:00: курьер привезёт его в тот же день. Заказы после 14:00 доставляем на следующий день. Ещё быстрее — самовывоз: заказ можно забрать через час после подтверждения менеджером."
+          ANY_IN_STOCK
+            ? "По Ташкенту — да, если оформить заказ до 14:00: курьер привезёт его в тот же день. Заказы после 14:00 доставляем на следующий день. Ещё быстрее — самовывоз: заказ можно забрать через час после подтверждения менеджером."
+            : "Сейчас нет: всё распродано, новая партия уже едет в Ташкент. Заказать можно заранее — напишите в Telegram @kemalsen или позвоните по номеру +998 77 305-19-13, подтвердим цену и срок. Когда товар приедет, доставим курьером по Ташкенту или подготовим к самовывозу."
         ],
         [
           "Доставляете ли вы в другие города Узбекистана?",
@@ -100,7 +108,9 @@ export const INFO_FAQ: Record<'contacts' | 'delivery' | 'knowledge', Record<Lang
         ],
         [
           "Filamentni bugun olsam bo‘ladimi?",
-          "Toshkentda — ha, agar buyurtmani 14:00 gacha bersangiz, kuryer uni shu kuni yetkazadi. 14:00 dan keyingi buyurtmalar ertasi kuni yetkaziladi. Bundan ham tezroq — olib ketish: menejer tasdiqlaganidan bir soat o‘tib buyurtmani olishingiz mumkin."
+          ANY_IN_STOCK
+            ? "Toshkentda — ha, agar buyurtmani 14:00 gacha bersangiz, kuryer uni shu kuni yetkazadi. 14:00 dan keyingi buyurtmalar ertasi kuni yetkaziladi. Bundan ham tezroq — olib ketish: menejer tasdiqlaganidan bir soat o‘tib buyurtmani olishingiz mumkin."
+            : "Hozircha yo‘q: hammasi sotilgan, yangi partiya Toshkentga yo‘lda. Oldindan buyurtma berish mumkin — Telegram @kemalsen’ga yozing yoki +998 77 305-19-13 raqamiga qo‘ng‘iroq qiling, narx va muddatni tasdiqlaymiz. Tovar kelgach, Toshkent bo‘ylab kuryer orqali yetkazamiz yoki olib ketishga tayyorlaymiz."
         ],
         [
           "O‘zbekistonning boshqa shaharlariga yetkazasizmi?",
@@ -198,8 +208,12 @@ export const GUIDE_TEASERS: Record<Lang, string[]> = {
 // Цель — чтобы Google и обзор от ИИ могли пересказать «где купить запчасти Bambu Lab в Ташкенте».
 // Факты — только с сайта (доставка, оплата, контакты); без цен, без «официальный».
 export const PARTS_INTRO: Record<Lang, string> = {
-  ru: 'Forma 3D — магазин запчастей и расходников для 3D-принтеров Bambu Lab в Ташкенте: хотэнды и сопла, печатные пластины, AMS, детали для ремонта. Доставим по Ташкенту в день заказа или на следующий, по Узбекистану — за 1–4 дня.',
-  uz: 'Forma 3D — Toshkentdagi Bambu Lab 3D-printerlari uchun ehtiyot qismlar va sarf materiallari do‘koni: hotendlar va soplolar, bosma stollari, AMS, ta’mirlash uchun detallar. Toshkent bo‘ylab buyurtma kuni yoki ertasiga, O‘zbekiston bo‘ylab 1–4 kunda yetkazamiz.',
+  ru: ANY_IN_STOCK
+            ? 'Forma 3D — магазин запчастей и расходников для 3D-принтеров Bambu Lab в Ташкенте: хотэнды и сопла, печатные пластины, AMS, детали для ремонта. Доставим по Ташкенту в день заказа или на следующий, по Узбекистану — за 1–4 дня.'
+            : 'Forma 3D — магазин запчастей и расходников для 3D-принтеров Bambu Lab в Ташкенте: хотэнды и сопла, печатные пластины, AMS, детали для ремонта. Сейчас всё распродано, новая партия в пути — заказать можно заранее. Доставляем по Ташкенту и всему Узбекистану.',
+  uz: ANY_IN_STOCK
+            ? 'Forma 3D — Toshkentdagi Bambu Lab 3D-printerlari uchun ehtiyot qismlar va sarf materiallari do‘koni: hotendlar va soplolar, bosma stollari, AMS, ta’mirlash uchun detallar. Toshkent bo‘ylab buyurtma kuni yoki ertasiga, O‘zbekiston bo‘ylab 1–4 kunda yetkazamiz.'
+            : 'Forma 3D — Toshkentdagi Bambu Lab 3D-printerlari uchun ehtiyot qismlar va sarf materiallari do‘koni: hotendlar va soplolar, bosma stollari, AMS, ta’mirlash uchun detallar. Hozir hammasi sotilgan, yangi partiya yo‘lda — oldindan buyurtma berish mumkin. Toshkent va butun O‘zbekiston bo‘ylab yetkazamiz.',
 };
 
 export const PARTS_FAQ: Record<Lang, Faq> = {
@@ -208,7 +222,9 @@ export const PARTS_FAQ: Record<Lang, Faq> = {
     items: [
       [
         'Где купить запчасти для Bambu Lab в Ташкенте?',
-        'В Forma 3D: оформите заказ на сайте, позвоните по номеру +998 77 305-19-13 или напишите в Telegram @kemalsen. Курьер привезёт заказ по Ташкенту, при заказе до 14:00 — в тот же день. Можно забрать самовывозом: Ташкент, ул. Бобура, 42В, или Навои, ул. Спутник, 3. Условия — на странице «[Доставка и оплата](delivery)».',
+        ANY_IN_STOCK
+            ? 'В Forma 3D: оформите заказ на сайте, позвоните по номеру +998 77 305-19-13 или напишите в Telegram @kemalsen. Курьер привезёт заказ по Ташкенту, при заказе до 14:00 — в тот же день. Можно забрать самовывозом: Ташкент, ул. Бобура, 42В, или Навои, ул. Спутник, 3. Условия — на странице «[Доставка и оплата](delivery)».'
+            : 'В Forma 3D: оформите заказ на сайте, позвоните по номеру +998 77 305-19-13 или напишите в Telegram @kemalsen. Сейчас всё распродано, новая партия в пути, заказать можно заранее. Когда товар приедет, курьер привезёт заказ по Ташкенту. Можно забрать самовывозом: Ташкент, ул. Бобура, 42В, или Навои, ул. Спутник, 3. Условия — на странице «[Доставка и оплата](delivery)».',
       ],
       [
         'Как подобрать запчасть под мой принтер?',
@@ -233,7 +249,9 @@ export const PARTS_FAQ: Record<Lang, Faq> = {
     items: [
       [
         'Toshkentda Bambu Lab ehtiyot qismlarini qayerdan sotib olish mumkin?',
-        'Forma 3D’da: saytda buyurtma bering, +998 77 305-19-13 raqamiga qo‘ng‘iroq qiling yoki Telegram @kemalsen’ga yozing. Kuryer buyurtmani Toshkent bo‘ylab yetkazadi, 14:00 gacha berilgan buyurtma — shu kuni. Olib ketish ham mumkin: Toshkent, Bobur ko‘chasi, 42V yoki Navoiy, Sputnik ko‘chasi, 3. Shartlar — «[Yetkazib berish va to‘lov](delivery)» sahifasida.',
+        ANY_IN_STOCK
+            ? 'Forma 3D’da: saytda buyurtma bering, +998 77 305-19-13 raqamiga qo‘ng‘iroq qiling yoki Telegram @kemalsen’ga yozing. Kuryer buyurtmani Toshkent bo‘ylab yetkazadi, 14:00 gacha berilgan buyurtma — shu kuni. Olib ketish ham mumkin: Toshkent, Bobur ko‘chasi, 42V yoki Navoiy, Sputnik ko‘chasi, 3. Shartlar — «[Yetkazib berish va to‘lov](delivery)» sahifasida.'
+            : 'Forma 3D’da: saytda buyurtma bering, +998 77 305-19-13 raqamiga qo‘ng‘iroq qiling yoki Telegram @kemalsen’ga yozing. Hozir hammasi sotilgan, yangi partiya yo‘lda, oldindan buyurtma berish mumkin. Tovar kelgach, kuryer uni Toshkent bo‘ylab yetkazadi. Olib ketish ham mumkin: Toshkent, Bobur ko‘chasi, 42V yoki Navoiy, Sputnik ko‘chasi, 3. Shartlar — «[Yetkazib berish va to‘lov](delivery)» sahifasida.',
       ],
       [
         'Printerimga mos ehtiyot qismni qanday tanlayman?',

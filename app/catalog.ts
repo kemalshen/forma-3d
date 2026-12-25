@@ -2,7 +2,7 @@ import sourceRows from './data/filament-source.json';
 import {createParts,PART_CATEGORIES,ACCESSORY_SYSTEMS,partCategoryUz} from './parts';
 export {PART_CATEGORIES,ACCESSORY_SYSTEMS,partCategoryUz};
 import photoData from './data/filament-photos.json';
-import {STOCK,ORDER_LEAD_TIME,ORDER_PRICE_BY_ID,ORDER_PRICE_BY_MATERIAL} from './stock';
+import {ANY_IN_STOCK,STOCK,ORDER_LEAD_TIME,ORDER_PRICE_BY_ID,ORDER_PRICE_BY_MATERIAL} from './stock';
 export {ORDER_LEAD_TIME};
 const photos:Record<string,{file:string;kind:string;manufacturerVariant:string;source:string;sourcePage:string}>=photoData;
 
@@ -67,7 +67,7 @@ const orderPrice=(p:Product):number|null=>{
 const applyStock=(p:Product):Product=>{
  const s=STOCK[p.id];
  if(s&&s.qty>0)return {...p,stock:s.qty,price:s.price,old:undefined,availability:undefined,leadTime:null,weight:p.type==='filament'?(p.weight||'1'):p.weight};
- return {...p,price:orderPrice(p),stock:0,old:undefined,leadTime:null,tag:p.tag==='hit'?undefined:p.tag};
+ return {...p,price:s?.price??orderPrice(p),stock:0,old:undefined,leadTime:null,tag:p.tag==='hit'?undefined:p.tag};
 };
 const allProducts=[...filamentProducts,...createParts(baseProducts.filter(p=>p.type==='parts'),PRINTER_MODELS)].map(applyStock);
 export const products:Product[]=[...allProducts.filter(p=>(p.stock??0)>0),...allProducts.filter(p=>!((p.stock??0)>0))];
@@ -101,5 +101,5 @@ export function relatedProducts(p:Product):Product[]{
  const ids=p.componentIds||(p.type==='filament'&&p.name.startsWith('PLA')?['glue-stick','textured-plate']:p.type==='filament'&&p.name.startsWith('PETG')?['filament-dryer','textured-plate']:[]);
  const related=ids.map(id=>products.find(v=>v.id===id)).filter((v):v is Product=>!!v);
  if(related.length)return related;
- return products.filter(v=>v.id!==p.id&&canOrder(v)).slice(0,4);
+ return products.filter(v=>v.id!==p.id&&(ANY_IN_STOCK?canOrder(v):v.id in STOCK)).slice(0,4);
 }

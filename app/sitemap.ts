@@ -9,6 +9,17 @@ const UPDATED = '2026-12-15';
 const UPDATED_BY_PAGE: Record<string, string> = {
   'catalog/pla': '2026-12-24',
   'catalog/petg': '2026-12-24',
+  '': '2026-12-25',
+  'catalog': '2026-12-25',
+  'catalog/parts': '2026-12-25',
+  'delivery': '2026-12-25',
+  'contacts': '2026-12-25',
+  'product/petg-basic-gray-spool': '2026-12-25',
+  'product/petg-basic-black-spool': '2026-12-25',
+  'product/asa-black-spool': '2026-12-25',
+  'product/paht-cf-black-spool': '2026-12-25',
+  'product/hotend-h2-04-hardened': '2026-12-25',
+  'product/hotend-h2-06-hardened': '2026-12-25',
 };
 
 export const dynamic = 'force-static';
