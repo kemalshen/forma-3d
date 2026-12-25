@@ -209,7 +209,14 @@ export function productSeo(p: Product, lang: Lang): ProductSeo {
   const base = row ? {title: uz ? row.title_uz : row.title_ru, h1: uz ? row.h1_uz : row.h1_ru} : templateTitleH1(p, uz);
   let description = productDescription(p, uz, base.h1);
   // Товар не на складе → в описании честный срок «под заказ», а не доставка сегодня/завтра.
-  if (!((p.stock ?? 0) > 0))
+  if (p.transit)
+    description = description
+      .replace('доставка по Ташкенту в день заказа или на следующий', 'уже в пути, можно забронировать')
+      .replace('Доставка по Ташкенту в день заказа или на следующий', 'Уже в пути, можно забронировать')
+      .replace('Toshkentda buyurtma kuni yoki ertasiga yetkazamiz', 'Toshkentga yo‘lda, band qilish mumkin')
+      .replace(' под заказ: 1 кг', ' уже в пути: 1 кг').replace('Цвет и срок поставки уточним при заказе', 'Можно забронировать, цвет и срок уточним')
+      .replace(' buyurtmaga: g‘altakda', ' yo‘lda: g‘altakda').replace('Rang va yetkazish muddatini buyurtmada aniqlaymiz', 'Band qilish mumkin, rang va muddatni aniqlaymiz');
+  else if (!((p.stock ?? 0) > 0))
     description = description
       .replace('доставка по Ташкенту в день заказа или на следующий', `под заказ из Китая за ${ORDER_LEAD_TIME.ru}`)
       .replace('Доставка по Ташкенту в день заказа или на следующий', `Под заказ из Китая за ${ORDER_LEAD_TIME.ru}`)

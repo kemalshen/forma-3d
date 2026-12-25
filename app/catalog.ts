@@ -2,12 +2,12 @@ import sourceRows from './data/filament-source.json';
 import {createParts,PART_CATEGORIES,ACCESSORY_SYSTEMS,partCategoryUz} from './parts';
 export {PART_CATEGORIES,ACCESSORY_SYSTEMS,partCategoryUz};
 import photoData from './data/filament-photos.json';
-import {ANY_IN_STOCK,STOCK,ORDER_LEAD_TIME,ORDER_PRICE_BY_ID,ORDER_PRICE_BY_MATERIAL} from './stock';
+import {ANY_IN_STOCK,IN_TRANSIT,STOCK,ORDER_LEAD_TIME,ORDER_PRICE_BY_ID,ORDER_PRICE_BY_MATERIAL} from './stock';
 export {ORDER_LEAD_TIME};
 const photos:Record<string,{file:string;kind:string;manufacturerVariant:string;source:string;sourcePage:string}>=photoData;
 
 export const PRINTER_MODELS=['A1 mini','A1','A2L','P1P','P1S','P2S','X1','X1C','X1E','X2D','H2S','H2D','H2D Pro','H2C'];
-export type Product={id:string;name:string;material:string;color:string;uzColor:string;colorKey:string;hex:string;price:number|null;old?:number;stock:number|null;image?:string;photoKind?:string;tag?:string;type:'filament'|'parts';weight:string;format:string;models:string[];sourceRows?:number[];brand?:string;uzName?:string;category?:string;candidateModels?:string[];sourcePartRows?:number[];sourceSetRows?:number[];sourceSheet?:string;variantGroup?:string;variantLabel?:string;accessorySystems?:string[];selectModel?:boolean;leadTime?:string|null;componentIds?:string[];partNoteRu?:string;partNoteUz?:string;availability?:'unknown'|'order';compatibilityPending?:boolean;selectionNote?:boolean};
+export type Product={transit?:{eta?:{ru:string;uz:string}};id:string;name:string;material:string;color:string;uzColor:string;colorKey:string;hex:string;price:number|null;old?:number;stock:number|null;image?:string;photoKind?:string;tag?:string;type:'filament'|'parts';weight:string;format:string;models:string[];sourceRows?:number[];brand?:string;uzName?:string;category?:string;candidateModels?:string[];sourcePartRows?:number[];sourceSetRows?:number[];sourceSheet?:string;variantGroup?:string;variantLabel?:string;accessorySystems?:string[];selectModel?:boolean;leadTime?:string|null;componentIds?:string[];partNoteRu?:string;partNoteUz?:string;availability?:'unknown'|'order';compatibilityPending?:boolean;selectionNote?:boolean};
 
 const baseProducts:Product[]=[
 {id:'pla-basic-green',name:'PLA Basic',material:'PLA Basic',color:'Зелёный',uzColor:'Yashil',colorKey:'green',hex:'#3fa866',price:249000,old:279000,stock:42,image:'green.webp',tag:'hit',type:'filament',weight:'1',format:'spool',models:PRINTER_MODELS},
@@ -67,10 +67,12 @@ const orderPrice=(p:Product):number|null=>{
 const applyStock=(p:Product):Product=>{
  const s=STOCK[p.id];
  if(s&&s.qty>0)return {...p,stock:s.qty,price:s.price,old:undefined,availability:undefined,leadTime:null,weight:p.type==='filament'?(p.weight||'1'):p.weight};
- return {...p,price:s?.price??orderPrice(p),stock:0,old:undefined,leadTime:null,tag:p.tag==='hit'?undefined:p.tag};
+ const w=IN_TRANSIT[p.id];
+ return {...p,transit:w&&w.qty>0?{eta:w.eta}:undefined,price:s?.price??w?.price??orderPrice(p),stock:0,old:undefined,leadTime:null,tag:p.tag==='hit'?undefined:p.tag};
 };
 const allProducts=[...filamentProducts,...createParts(baseProducts.filter(p=>p.type==='parts'),PRINTER_MODELS)].map(applyStock);
-export const products:Product[]=[...allProducts.filter(p=>(p.stock??0)>0),...allProducts.filter(p=>!((p.stock??0)>0))];
+export const products:Product[]=[...allProducts.filter(p=>(p.stock??0)>0),...allProducts.filter(p=>p.transit),...allProducts.filter(p=>!((p.stock??0)>0)&&!p.transit)];
+export const ANY_IN_TRANSIT=products.some(p=>p.transit);
 export const inStockNow=(p:Product)=>(p.stock??0)>0;
 export const materials=['Все',...new Set(sourceRows.map(r=>r.material))];
 export function matchesMaterial(p:Product,m:string){
@@ -101,5 +103,5 @@ export function relatedProducts(p:Product):Product[]{
  const ids=p.componentIds||(p.type==='filament'&&p.name.startsWith('PLA')?['glue-stick','textured-plate']:p.type==='filament'&&p.name.startsWith('PETG')?['filament-dryer','textured-plate']:[]);
  const related=ids.map(id=>products.find(v=>v.id===id)).filter((v):v is Product=>!!v);
  if(related.length)return related;
- return products.filter(v=>v.id!==p.id&&(ANY_IN_STOCK?canOrder(v):v.id in STOCK)).slice(0,4);
+ return products.filter(v=>v.id!==p.id&&(ANY_IN_STOCK?canOrder(v):ANY_IN_TRANSIT?!!v.transit:v.id in STOCK)).slice(0,4);
 }

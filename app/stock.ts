@@ -27,6 +27,20 @@ export const STOCK: Record<string, {qty: number; price: number | null}> = {
   'hotend-h2-06-hardened': {qty: 0, price: 379000}, // было 4 шт.; JD ¥90 → себест. ~179 000; Европа ~390 000
 };
 
+// Едет в Ташкент — на сайте «В пути», можно забронировать через Telegram.
+// Сюда вписывать только то, что назвал владелец. qty — сколько едет (на сайте не показывается).
+// eta — дата прихода, только если владелец в ней уверен, например {ru: '10 января', uz: '10-yanvar'}.
+// price — если цены нет в STOCK и в прайсе ниже. Партия пришла → перенести в STOCK и удалить отсюда.
+export const IN_TRANSIT: Record<string, {qty: number; price?: number; eta?: {ru: string; uz: string}}> = {
+  // Заказ 1912202601 (список владельца, 25.12.2026); дата прихода не названа.
+  'asa-white-spool': {qty: 50},
+  'petg-basic-black-spool': {qty: 20},
+  'tpu-95a-hf-black-spool': {qty: 2},
+  'pet-cf-request-spool': {qty: 2},
+  'hotend-h2-04-hardened': {qty: 10},
+  'textured-plate': {qty: 6},
+};
+
 /** Есть ли на складе хоть один товар. false → по всему сайту тексты «распродано, партия в пути». */
 export const ANY_IN_STOCK = Object.values(STOCK).some((s) => s.qty > 0);
 
