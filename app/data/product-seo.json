@@ -314,6 +314,20 @@
   "title_uz": "Bambu Lab ASA oq, g‘altakda 1 kg | Forma 3D",
   "h1_uz": "Bambu Lab ASA oq — g‘altakda 1 kg"
  },
+ "asa-gray-spool": {
+  "title_ru": "Bambu Lab ASA серый, катушка 1 кг | Forma 3D",
+  "h1_ru": "Bambu Lab ASA серый — 1 кг на катушке",
+  "kind": "spool",
+  "title_uz": "Bambu Lab ASA kulrang, g‘altakda 1 kg | Forma 3D",
+  "h1_uz": "Bambu Lab ASA kulrang — g‘altakda 1 kg"
+ },
+ "asa-blue-spool": {
+  "title_ru": "Bambu Lab ASA синий, катушка 1 кг | Forma 3D",
+  "h1_ru": "Bambu Lab ASA синий — 1 кг на катушке",
+  "kind": "spool",
+  "title_uz": "Bambu Lab ASA ko‘k, g‘altakda 1 kg | Forma 3D",
+  "h1_uz": "Bambu Lab ASA ko‘k — g‘altakda 1 kg"
+ },
  "tpu-95a-hf-black-spool": {
   "title_ru": "Bambu Lab TPU 95A HF чёрный, катушка 1 кг | Forma 3D",
   "h1_ru": "Bambu Lab TPU 95A HF чёрный — 1 кг на катушке",

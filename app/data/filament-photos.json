@@ -160,6 +160,20 @@
     "kind": "color",
     "manufacturerVariant": "Filament with spool / 1kg / White (45100)"
   },
+  "ASA|gray": {
+    "file": "filaments/petg-basic-gray-spool.webp",
+    "source": "Bambu Lab, фото серой катушки",
+    "sourcePage": "https://eu.store.bambulab.com/products/asa-filament",
+    "kind": "color",
+    "manufacturerVariant": "Filament with spool / 1kg / Gray (45102)"
+  },
+  "ASA|blue": {
+    "file": "filaments/asa-blue-spool.webp",
+    "source": "Bambu Lab, фото катушки; цвет нити приведён к синему",
+    "sourcePage": "https://eu.store.bambulab.com/products/asa-filament",
+    "kind": "color",
+    "manufacturerVariant": "Filament with spool / 1kg / Blue"
+  },
   "TPU 95A HF|black": {
     "file": "filaments/tpu-95a-hf-black.png",
     "source": "https://cdn.shopify.com/s/files/1/0645/5876/0155/files/TPUHF_2.png?v=1741084471",

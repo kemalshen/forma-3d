@@ -34,6 +34,8 @@ export const STOCK: Record<string, {qty: number; price: number | null}> = {
 export const IN_TRANSIT: Record<string, {qty: number; price?: number; eta?: {ru: string; uz: string}}> = {
   // Заказ 1912202601 (список владельца, 25.12.2026); дата прихода не названа.
   'asa-white-spool': {qty: 50},
+  'asa-gray-spool': {qty: 150}, // карточка создана 25.12.2026, цена 299 000 утверждена владельцем
+  'asa-blue-spool': {qty: 100}, // то же
   'petg-basic-black-spool': {qty: 20},
   'tpu-95a-hf-black-spool': {qty: 2},
   'pet-cf-request-spool': {qty: 2},

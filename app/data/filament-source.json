@@ -300,6 +300,26 @@
     "price": null
   },
   {
+    "sourceRow": 49,
+    "sourceId": 44,
+    "material": "ASA",
+    "color": "Серый",
+    "format": "Катушка",
+    "plannedLocation": "Склад",
+    "note": null,
+    "price": null
+  },
+  {
+    "sourceRow": 50,
+    "sourceId": 45,
+    "material": "ASA",
+    "color": "Синий",
+    "format": "Катушка",
+    "plannedLocation": "Склад",
+    "note": null,
+    "price": null
+  },
+  {
     "sourceRow": 34,
     "sourceId": 29,
     "material": "TPU 95A HF",
