@@ -141,7 +141,7 @@ export const INFO_FAQ: Record<'contacts' | 'delivery' | 'knowledge', Record<Lang
       "items": [
         [
           "Какой диаметр у филамента?",
-          "Весь [филамент Bambu Lab](catalog) в нашем каталоге — диаметром 1,75 мм, на катушках по 1 кг."
+          "Весь [филамент Bambu Lab](catalog) в нашем каталоге — диаметром 1,75 мм. Обычная катушка — 1 кг, PAHT-CF и PA6-CF — 0,5 кг."
         ],
         [
           "Чем рефилл отличается от филамента на катушке?",
@@ -162,7 +162,7 @@ export const INFO_FAQ: Record<'contacts' | 'delivery' | 'knowledge', Record<Lang
       "items": [
         [
           "Filament diametri qanday?",
-          "Katalogimizdagi barcha [Bambu Lab filamenti](catalog) 1,75 mm diametrli, 1 kg li g‘altaklarda."
+          "Katalogimizdagi barcha [Bambu Lab filamenti](catalog) 1,75 mm diametrli. Odatdagi g‘altak — 1 kg, PAHT-CF va PA6-CF — 0,5 kg."
         ],
         [
           "Refill g‘altakdagi filamentdan nimasi bilan farq qiladi?",

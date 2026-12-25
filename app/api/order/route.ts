@@ -48,7 +48,7 @@ function buildOrder(body: Record<string, unknown>, no: string) {
     const p = products.find((x) => x.id === id);
     if (!p || !(qty >= 1 && qty <= 1000)) continue;
     const brand = productBrand(p);
-    const label = `${brand ? brand + ' ' : ''}${p.name}${p.variantLabel ? ' · ' + p.variantLabel : ''} — ${p.color}${p.type === 'filament' ? ' · 1 кг' : ''}`;
+    const label = `${brand ? brand + ' ' : ''}${p.name}${p.variantLabel ? ' · ' + p.variantLabel : ''} — ${p.color}${p.type === 'filament' ? ` · ${(p.weight || '1').replace('.', ',')} кг` : ''}`;
     if (p.price == null) {
       unknownPrice = true;
       lines.push(`• ${esc(label)} × ${qty} — <i>цена уточняется</i>\n  <code>${esc(p.id)}</code>`);

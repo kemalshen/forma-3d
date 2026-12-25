@@ -83,14 +83,14 @@ export const MATERIAL_INTRO: Record<MaterialSlug, {ru: Intro; uz: Intro}> = {
   },
   engineering: {
     ru: {
-      text: 'Инженерные пластики — для жёстких и прочных деталей: шестерни, кронштейны, корпуса, детали под нагрузку и нагрев. Здесь собраны композиты Bambu Lab с углеволокном — PLA-CF, PETG-CF, PET-CF, PAHT-CF, PA6-CF — и поликарбонат PC, 1,75 мм, на катушке 1 кг. Композиты с углеволокном абразивны: по данным Bambu Lab, частицы волокна быстро изнашивают стальные сопла и шестерни экструдера, поэтому для них нужен закалённый хотэнд. Для серии A1 производитель не рекомендует PC, PA и композиты с волокном — это материалы для принтеров с закрытым корпусом. Наличие и срок указаны в карточке каждого товара.',
+      text: 'Инженерные пластики — для жёстких и прочных деталей: шестерни, кронштейны, корпуса, детали под нагрузку и нагрев. Здесь собраны композиты Bambu Lab с углеволокном — PLA-CF, PETG-CF, PET-CF, PAHT-CF, PA6-CF — и поликарбонат PC, 1,75 мм, на катушках 0,5 и 1 кг. Композиты с углеволокном абразивны: по данным Bambu Lab, частицы волокна быстро изнашивают стальные сопла и шестерни экструдера, поэтому для них нужен закалённый хотэнд. Для серии A1 производитель не рекомендует PC, PA и композиты с волокном — это материалы для принтеров с закрытым корпусом. Наличие и срок указаны в карточке каждого товара.',
       links: [
         {to: 'catalog/hotends', text: 'закалённые хотэнды и сопла'},
         {to: 'knowledge/kakoy-filament-vybrat', text: 'какой филамент выбрать'},
       ],
     },
     uz: {
-      text: 'Muhandislik plastiklari — qattiq va mustahkam detallar uchun: tishli g‘ildiraklar, kronshteynlar, korpuslar, yuk va issiqlikka ishlaydigan detallar. Bu yerda uglerod tolali Bambu Lab kompozitlari — PLA-CF, PETG-CF, PET-CF, PAHT-CF, PA6-CF — va polikarbonat PC, 1,75 mm, g‘altakda 1 kg. Uglerod tolali kompozitlar abraziv: Bambu Lab ma’lumotlariga ko‘ra, tola zarralari po‘lat soplo va ekstruder tishli g‘ildiraklarini tez yeyib yuboradi, shuning uchun ularga toblangan hotend kerak. A1 seriyasi uchun ishlab chiqaruvchi PC, PA va tolali kompozitlarni tavsiya etmaydi — bu yopiq korpusli printerlar uchun materiallar. Mavjudligi va muddati har bir mahsulot kartochkasida ko‘rsatilgan.',
+      text: 'Muhandislik plastiklari — qattiq va mustahkam detallar uchun: tishli g‘ildiraklar, kronshteynlar, korpuslar, yuk va issiqlikka ishlaydigan detallar. Bu yerda uglerod tolali Bambu Lab kompozitlari — PLA-CF, PETG-CF, PET-CF, PAHT-CF, PA6-CF — va polikarbonat PC, 1,75 mm, g‘altakda 0,5 va 1 kg. Uglerod tolali kompozitlar abraziv: Bambu Lab ma’lumotlariga ko‘ra, tola zarralari po‘lat soplo va ekstruder tishli g‘ildiraklarini tez yeyib yuboradi, shuning uchun ularga toblangan hotend kerak. A1 seriyasi uchun ishlab chiqaruvchi PC, PA va tolali kompozitlarni tavsiya etmaydi — bu yopiq korpusli printerlar uchun materiallar. Mavjudligi va muddati har bir mahsulot kartochkasida ko‘rsatilgan.',
       links: [
         {to: 'catalog/hotends', text: 'toblangan hotend va soplolar'},
         {to: 'knowledge/kakoy-filament-vybrat', text: 'qaysi filamentni tanlash kerak'},

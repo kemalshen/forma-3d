@@ -81,11 +81,15 @@ function filamentParts(p: Product, uz: boolean) {
   return {line, color: uz ? lowerFirst(p.uzColor) : lowerFirst(p.color)};
 }
 
+/** Тексты написаны для катушки 1 кг; для остальных подставляем вес из SPOOL_KG. */
+export const spoolKg = (p: Product) => (p.weight || '1').replace('.', ',');
+const withWeight = (p: Product, text: string) => (p.type === 'filament' ? text.replace(/(^|[^\d,.])1 (кг|kg)/g, `$1${spoolKg(p)} $2`) : text);
+
 /** Visible "Формат" value on the product page. */
 export function formatLabel(p: Product, uz: boolean) {
   if (p.type !== 'filament') return '';
   if (p.format === 'refill') return uz ? 'Refill 1 kg (g‘altaksiz)' : 'Рефилл 1 кг (без катушки)';
-  return uz ? 'G‘altakda 1 kg' : 'Катушка 1 кг';
+  return uz ? `G‘altakda ${spoolKg(p)} kg` : `Катушка ${spoolKg(p)} кг`;
 }
 
 function fitTitle(candidates: string[]) {
@@ -223,7 +227,7 @@ export function productSeo(p: Product, lang: Lang): ProductSeo {
       .replace('Toshkentda buyurtma kuni yoki ertasiga yetkazamiz', `Xitoydan ${ORDER_LEAD_TIME.uz} ichida buyurtma asosida olib kelamiz`);
   // Срок «под заказ» длиннее фразы о доставке — снова уложиться в лимит.
   description = fitDescription(description, [[' Подберём по модели.', ''], [' Modelga qarab tanlaymiz.', ''], ['Оригинальная запчасть, под заказ', 'Под заказ'], ['Original ehtiyot qism, Xitoydan', 'Xitoydan']]);
-  return {...base, description, kind: productKind(p), format: formatLabel(p, uz)};
+  return {title: withWeight(p, base.title), h1: withWeight(p, base.h1), description: withWeight(p, description), kind: productKind(p), format: formatLabel(p, uz)};
 }
 
 /** Back-compat helper used in Telegram messages and the client title. */
@@ -367,12 +371,12 @@ const PAGE_TEXT: Record<string, Record<Lang, PageText>> = {
   'catalog/engineering': {
     ru: {
       title: 'Инженерный пластик Bambu Lab в Ташкенте: CF, PC | Forma 3D',
-      description: 'Инженерные пластики Bambu Lab 1,75 мм в Ташкенте: PLA-CF, PETG-CF, PAHT-CF, PA6-CF, PET-CF и PC на катушке 1 кг. Для них нужен закалённый хотэнд.',
+      description: 'Инженерные пластики Bambu Lab 1,75 мм в Ташкенте: PLA-CF, PETG-CF, PAHT-CF, PA6-CF, PET-CF и PC на катушках 0,5 и 1 кг. Для них нужен закалённый хотэнд.',
       h1: 'Инженерные пластики Bambu Lab: углеволокно и поликарбонат',
     },
     uz: {
       title: 'Bambu Lab muhandislik plastiklari, Toshkent | Forma 3D',
-      description: 'Toshkentda Bambu Lab muhandislik plastiklari 1,75 mm: PLA-CF, PETG-CF, PAHT-CF, PA6-CF, PET-CF va PC, g‘altakda 1 kg. Ular uchun toblangan hotend kerak.',
+      description: 'Toshkentda Bambu Lab muhandislik plastiklari 1,75 mm: PLA-CF, PETG-CF, PAHT-CF, PA6-CF, PET-CF va PC, g‘altakda 0,5 va 1 kg. Ular uchun toblangan hotend kerak.',
       h1: 'Bambu Lab muhandislik plastiklari: uglerod tola va polikarbonat',
     },
   },

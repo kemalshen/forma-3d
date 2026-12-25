@@ -27,6 +27,10 @@ const UPDATED_BY_PAGE: Record<string, string> = {
   'product/pet-cf-request-spool': '2026-12-25',
   'product/textured-plate': '2026-12-25',
   'product/paht-cf-black-spool': '2026-12-25',
+  'product/pa6-cf-request-spool': '2026-12-25',
+  'product/pla-cf-black-spool': '2026-12-25',
+  'catalog/engineering': '2026-12-25',
+  'knowledge': '2026-12-25',
   'product/hotend-h2-04-hardened': '2026-12-25',
   'product/hotend-h2-06-hardened': '2026-12-25',
 };

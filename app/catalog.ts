@@ -2,7 +2,7 @@ import sourceRows from './data/filament-source.json';
 import {createParts,PART_CATEGORIES,ACCESSORY_SYSTEMS,partCategoryUz} from './parts';
 export {PART_CATEGORIES,ACCESSORY_SYSTEMS,partCategoryUz};
 import photoData from './data/filament-photos.json';
-import {ANY_IN_STOCK,IN_TRANSIT,STOCK,ORDER_LEAD_TIME,ORDER_PRICE_BY_ID,ORDER_PRICE_BY_MATERIAL} from './stock';
+import {ANY_IN_STOCK,IN_TRANSIT,STOCK,ORDER_LEAD_TIME,ORDER_PRICE_BY_ID,ORDER_PRICE_BY_MATERIAL,SPOOL_KG} from './stock';
 export {ORDER_LEAD_TIME};
 const photos:Record<string,{file:string;kind:string;manufacturerVariant:string;source:string;sourcePage:string}>=photoData;
 
@@ -64,7 +64,8 @@ const orderPrice=(p:Product):number|null=>{
  return p.format==='refill'?(m.refill??null):m.spool;
 };
 // Наличие и цены склада берутся только из app/stock.ts; всё остальное — под заказ.
-const applyStock=(p:Product):Product=>{
+const applyStock=(product:Product):Product=>{
+ const p=SPOOL_KG[product.id]?{...product,weight:SPOOL_KG[product.id]}:product;
  const s=STOCK[p.id];
  if(s&&s.qty>0)return {...p,stock:s.qty,price:s.price,old:undefined,availability:undefined,leadTime:null,weight:p.type==='filament'?(p.weight||'1'):p.weight};
  const w=IN_TRANSIT[p.id];
@@ -88,7 +89,7 @@ export const canOrder=(p:Product)=>p.price!==null&&(p.stock??0)>0;
 // Временная цена «от …» для товаров без цены (решение владельца 2026-11-06), пока не опубликованы реальные цены.
 // Мелкие расходники дешевле этой суммы — для них остаётся «Цена по запросу». В JSON-LD Offer не попадает.
 export const FROM_PRICE=200000;
-const NO_FROM_PRICE=new Set(['pla-galaxy-request-spool','pla-marble-request-spool','pet-cf-request-spool','pva-support-w-request-spool','support-for-pla-request-spool','pa6-cf-request-spool','glue-stick','ptfe-tubes','desiccant','hotend-silicone-sock','nozzle-cleaning-kit','filament-cutter','vacuum-storage-bags','lubrication-kit','reusable-spool','carbon-filter']);
+const NO_FROM_PRICE=new Set(['pla-galaxy-request-spool','pla-marble-request-spool','pva-support-w-request-spool','support-for-pla-request-spool','glue-stick','ptfe-tubes','desiccant','hotend-silicone-sock','nozzle-cleaning-kit','filament-cutter','vacuum-storage-bags','lubrication-kit','reusable-spool','carbon-filter']);
 export const fromPrice=(p:Product):number|null=>p.price===null&&!NO_FROM_PRICE.has(p.id)?FROM_PRICE:null;
 export function colorVariants(p:Product){
  const variants=products.filter(v=>v.name===p.name&&v.format===p.format);

@@ -22,7 +22,7 @@ export const STOCK: Record<string, {qty: number; price: number | null}> = {
   'petg-basic-gray-spool': {qty: 0, price: 175000}, // было 30 шт.; JD ¥35 → себест. ~113 000; рынок: OLX 180 000
   'petg-basic-black-spool': {qty: 0, price: 175000}, // было 10 шт.; JD ¥35 → себест. ~113 000; рынок: OLX 180 000
   'asa-black-spool': {qty: 0, price: 299000}, // было 50 шт.; JD ¥68 → себест. ~175 000; 15.12 владелец: 299 000 (bambu.uz от 390 000)
-  'paht-cf-black-spool': {qty: 0, price: 1290000}, // было 5 шт.; JD ¥538 → себест. ~1 050 000
+  'paht-cf-black-spool': {qty: 0, price: 580000}, // катушка 0,5 кг (см. SPOOL_KG); 25.12 по рынку: Al-Style 584 200; JD ¥183 → себест. ~404 000. Раньше была 1 кг за 1 290 000
   'hotend-h2-04-hardened': {qty: 0, price: 379000}, // было 4 шт.; JD ¥90 → себест. ~179 000; Европа ~390 000
   'hotend-h2-06-hardened': {qty: 0, price: 379000}, // было 4 шт.; JD ¥90 → себест. ~179 000; Европа ~390 000
 };
@@ -40,15 +40,23 @@ export const IN_TRANSIT: Record<string, {qty: number; price?: number; eta?: {ru:
   'tpu-95a-hf-black-spool': {qty: 2},
   'pla-matte-black-spool': {qty: 8}, // Charcoal 11101, на катушке (подтвердил владелец)
   'pla-basic-blue': {qty: 10}, // рефилл, без катушки (подтвердил владелец)
-  'pet-cf-request-spool': {qty: 2},
+  'pet-cf-request-spool': {qty: 2, price: 1050000}, // 1 кг; 25.12 по рынку: Wildberries.uz 0,5 кг 496 900–562 100, Яндекс Маркет 1 кг 1 584 801; себест. ~781 000
+  'paht-cf-black-spool': {qty: 40}, // 0,5 кг
   'hotend-h2-04-hardened': {qty: 10},
   'textured-plate': {qty: 6},
+};
+
+// Вес катушки, если он не 1 кг. Отсюда его берут карточка, title, H1, описание, фильтр «Вес» и заказ в Telegram.
+export const SPOOL_KG: Record<string, string> = {
+  'paht-cf-black-spool': '0.5', // так заказано: 40 катушек по 0,5 кг
+  'pa6-cf-request-spool': '0.5', // цена ниже — за 0,5 кг
 };
 
 /** Есть ли на складе хоть один товар. false → по всему сайту тексты «распродано, партия в пути». */
 export const ANY_IN_STOCK = Object.values(STOCK).some((s) => s.qty > 0);
 
 // Цены «под заказ» (товара нет на складе) — по рынку, утверждено владельцем 15.12.2026.
+// 25.12.2026 сверено с рынком по просьбе владельца: изменён PLA-CF (350 → 330 тыс.; bambu.uz и Robozaar 320), добавлен PA6-CF.
 // Пластик — по прайсу bambu.uz на 15.12 (рефилл / катушка); хотэнды 199 000 и Textured PEI 249 000 —
 // чуть выше распродаж Ozon (доставка 7–14 дней); AMS — как у bambu.uz.
 // Чего здесь нет — «от 200 000 сум» или «Цена по запросу» (см. FROM_PRICE / NO_FROM_PRICE в catalog.ts).
@@ -60,7 +68,7 @@ export const ORDER_PRICE_BY_MATERIAL: Record<string, {spool: number; refill?: nu
   ABS: {spool: 220000},
   ASA: {spool: 299000},
   'TPU 95A HF': {spool: 350000},
-  'PLA-CF': {spool: 350000},
+  'PLA-CF': {spool: 330000},
   'PETG-CF': {spool: 410000},
   PC: {spool: 400000},
   'PLA Silk': {spool: 255000},
@@ -72,6 +80,7 @@ export const ORDER_PRICE_BY_MATERIAL: Record<string, {spool: number; refill?: nu
 
 const HOTEND_PRICE = 199000;
 export const ORDER_PRICE_BY_ID: Record<string, number> = {
+  'pa6-cf-request-spool': 459000, // 0,5 кг; Al-Style 458 850
   'ams-lite': 3650000,
   'ams-2-pro': 5100000,
   'ams-ht': 2890000,
