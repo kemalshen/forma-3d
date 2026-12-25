@@ -43,6 +43,7 @@ export const IN_TRANSIT: Record<string, {qty: number; price?: number; eta?: {ru:
   'pet-cf-request-spool': {qty: 2, price: 1050000}, // 1 кг; 25.12 по рынку: Wildberries.uz 0,5 кг 496 900–562 100, Яндекс Маркет 1 кг 1 584 801; себест. ~781 000
   'paht-cf-black-spool': {qty: 40}, // 0,5 кг
   'hotend-h2-04-hardened': {qty: 10},
+  'hotend-a1-04-hardened': {qty: 6}, // закалённый (подтвердил владелец)
   'textured-plate': {qty: 6},
 };
 

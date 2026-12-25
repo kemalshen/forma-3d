@@ -32,6 +32,7 @@ const UPDATED_BY_PAGE: Record<string, string> = {
   'catalog/engineering': '2026-12-25',
   'knowledge': '2026-12-25',
   'product/hotend-h2-04-hardened': '2026-12-25',
+  'product/hotend-a1-04-hardened': '2026-12-25',
   'product/hotend-h2-06-hardened': '2026-12-25',
 };
 
